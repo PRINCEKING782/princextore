@@ -23,6 +23,16 @@
     * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Plus Jakarta Sans', sans-serif; }
     body { background: #ffffff; color: var(--text-dark); min-height: 100vh; display: flex; flex-direction: column; }
 
+    /* Blur main content until popup is submitted */
+    body.locked { overflow: hidden; }
+    body.locked header,
+    body.locked main,
+    body.locked footer {
+      filter: blur(8px);
+      pointer-events: none;
+      user-select: none;
+    }
+
     /* ==================== HEADER ==================== */
     header {
       background: var(--bg-header);
@@ -31,6 +41,7 @@
       position: sticky;
       top: 0;
       z-index: 100;
+      transition: filter 0.3s ease;
     }
     .header-inner { max-width: 1280px; margin: 0 auto; }
     .header-top { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
@@ -142,6 +153,7 @@
     .contact-info a:hover { text-decoration: underline; }
 
     /* ==================== HERO ==================== */
+    main { flex: 1; transition: filter 0.3s ease; }
     .hero { text-align: center; padding: 42px 20px 30px; }
     .hero .tagline {
       font-size: 14px;
@@ -155,7 +167,6 @@
     .hero p { font-family: 'DM Serif Display', serif; font-size: 21px; color: var(--accent-blue); }
 
     /* ==================== GRID & CARDS ==================== */
-    main { flex: 1; }
     .container { max-width: 1280px; margin: 0 auto 56px; padding: 0 24px; }
     .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; }
     @media (max-width: 1024px) { .grid { grid-template-columns: repeat(2, 1fr); } }
@@ -254,6 +265,7 @@
       padding: 40px 32px 24px;
       color: #334155;
       margin-top: auto;
+      transition: filter 0.3s ease;
     }
     .footer-inner {
       max-width: 1280px;
@@ -300,62 +312,60 @@
     .pay-tags { display: flex; gap: 8px; }
     .pay-tag { border: 1px solid #cbd5e1; background: #fff; padding: 3px 9px; border-radius: 5px; font-size: 11px; font-weight: 700; color: #334155; }
 
-    /* ==================== CRM LEAD POPUP ==================== */
+    /* ==================== FULL-SCREEN ENTRY GATE POPUP ==================== */
     #px-overlay {
       position: fixed;
       inset: 0;
-      background: rgba(15, 37, 71, 0.65);
-      display: none;
+      background: rgba(15, 37, 71, 0.72);
+      display: flex;
       align-items: center;
       justify-content: center;
       z-index: 99999;
       padding: 16px;
-      backdrop-filter: blur(4px);
+      backdrop-filter: blur(6px);
     }
     #px-modal {
       background: #ffffff;
       width: 100%;
-      max-width: 400px;
-      border-radius: 16px;
-      padding: 26px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
-      position: relative;
+      max-width: 420px;
+      border-radius: 18px;
+      padding: 32px 28px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+      text-align: center;
       font-family: 'Plus Jakarta Sans', Arial, sans-serif;
     }
-    #px-close {
-      position: absolute;
-      top: 14px;
-      right: 16px;
-      border: none;
-      background: none;
-      font-size: 22px;
-      cursor: pointer;
-      color: #64748b;
+    .modal-brand {
+      font-family: 'DM Serif Display', serif;
+      font-size: 28px;
+      color: #0f2547;
+      margin-bottom: 6px;
     }
-    #px-modal h3 { color: #0f2547; font-size: 21px; margin-bottom: 6px; }
-    #px-modal p { color: #475569; font-size: 13.5px; margin-bottom: 16px; }
+    #px-modal h3 { color: #0f2547; font-size: 20px; margin-bottom: 6px; font-weight: 800; }
+    #px-modal p { color: #475569; font-size: 13.5px; margin-bottom: 20px; line-height: 1.45; }
     #px-modal input {
       width: 100%;
-      padding: 11px 14px;
+      padding: 12px 15px;
       margin-bottom: 12px;
       border: 1.5px solid #cbd5e1;
       border-radius: 10px;
-      font-size: 14px;
+      font-size: 14.5px;
       outline: none;
     }
     #px-modal input:focus { border-color: #1d63dc; }
     #px-submit {
       width: 100%;
-      padding: 12px;
+      padding: 13px;
       background: #0f2547;
       color: #ffffff;
       border: none;
       border-radius: 10px;
-      font-size: 15px;
+      font-size: 15.5px;
       font-weight: 700;
       cursor: pointer;
+      margin-top: 4px;
     }
     #px-submit:hover { background: #1a3b6e; }
+    .modal-note { font-size: 11.5px; color: #64748b; margin-top: 12px; }
 
     @media (max-width: 768px) {
       header { padding: 14px 16px; }
@@ -367,7 +377,27 @@
     }
   </style>
 </head>
-<body>
+<body class="locked">
+
+  <!-- ==================== INSTANT ENTRY POPUP (BEFORE VIEWING PRODUCTS) ==================== -->
+  <div id="px-overlay">
+    <div id="px-modal">
+      <div class="modal-brand">PRINCEXTORE</div>
+      <h3>Welcome! Unlock Best Deals</h3>
+      <p>Saare exclusive offers &amp; discounts dekhne ke liye apni details bharein.</p>
+      <form id="px-lead-form">
+        <input type="text" id="px-name" placeholder="Aapka Naam" required />
+        <input type="tel" id="px-phone" placeholder="WhatsApp / Contact Number" required pattern="[0-9+\s\-]{8,15}" />
+        <input type="email" id="px-email" placeholder="Email Address" required />
+        <div style="display:flex;gap:10px;">
+          <input type="text" id="px-city" placeholder="City" required />
+          <input type="text" id="px-state" placeholder="State" required />
+        </div>
+        <button type="submit" id="px-submit">View All Deals →</button>
+      </form>
+      <div class="modal-note">🔒 Safe &amp; secure. Koi spam nahi.</div>
+    </div>
+  </div>
 
   <!-- ==================== HEADER ==================== -->
   <header>
@@ -422,7 +452,6 @@
       <div class="grid" id="brandGrid"></div>
     </div>
 
-    <!-- Features Section (from Indian homepage video) -->
     <section class="features-wrap" id="featuresSection">
       <div class="sub">ONLINE PREMIUMS</div>
       <h2>With Grazing Offers</h2>
@@ -449,7 +478,7 @@
           </div>
           <div class="feature-item">
             <h4>Safe &amp; Secure</h4>
-            <p>100% secure and reliable digital vouchers.</p>
+            <p>Secure and reliable digital vouchers.</p>
           </div>
         </div>
       </div>
@@ -465,7 +494,7 @@
         <p>Instant digital subscriptions, gift cards, AI tools, and travel vouchers at genuine discount rates.</p>
         <div class="badges-row">
           <span class="mini-badge">Instant Delivery</span>
-          <span class="mini-badge">100% Safe</span>
+          <span class="mini-badge">Safe &amp; Secure</span>
           <span class="mini-badge">24/7 Support</span>
         </div>
       </div>
@@ -505,21 +534,6 @@
       </div>
     </div>
   </footer>
-
-  <!-- ==================== CRM POPUP MODAL ==================== -->
-  <div id="px-overlay">
-    <div id="px-modal">
-      <button id="px-close">&times;</button>
-      <h3>Get Best Discount!</h3>
-      <p id="px-prod-label">Apni details bharein aur turant deal payein.</p>
-      <form id="px-lead-form">
-        <input type="text" id="px-name" placeholder="Aapka Naam" required />
-        <input type="tel" id="px-phone" placeholder="WhatsApp / Contact Number" required pattern="[0-9+\s\-]{8,15}" />
-        <input type="email" id="px-email" placeholder="Email Address" required />
-        <button type="submit" id="px-submit">Continue to Deal →</button>
-      </form>
-    </div>
-  </div>
 
   <script>
     const WA_BASE = "https://wa.me/918950137274?text=";
@@ -623,10 +637,14 @@
         grid.innerHTML = `<div class="empty-msg">No products were found matching your selection.<br><br><a class="wa-btn" href="${WA_BASE}Hi%20Prince,%20I%20am%20looking%20for%20a%20custom%20deal" target="_blank">Message on WhatsApp for Custom Deals</a></div>`;
         return;
       }
+      const userName = localStorage.getItem("px_user_name") || "";
       items.forEach(p => {
         const a = document.createElement("a");
         a.className = `card ${p.color}`;
-        a.href = `${WA_BASE}${encodeURIComponent("Hi Prince, I am interested in " + p.name + " deal.")}`;
+        const msg = userName
+          ? `Hi Prince, I am ${userName}. I am interested in ${p.name} deal.`
+          : `Hi Prince, I am interested in ${p.name} deal.`;
+        a.href = `${WA_BASE}${encodeURIComponent(msg)}`;
         a.target = "_blank";
         a.innerHTML = `
           <div class="logo-box" style="background:${p.bg};">
@@ -662,40 +680,39 @@
       renderGrid(matched);
     }
 
-    // Load Indian homepage by default
-    renderGrid(products.indian);
-
-    // ==================== CRM LEAD POPUP LOGIC ====================
+    // ==================== INSTANT ENTRY GATE LOGIC ====================
     (function () {
       const overlay = document.getElementById("px-overlay");
-      let targetUrl = "";
-      let selectedProduct = "";
 
-      document.addEventListener("click", function (e) {
-        const link = e.target.closest("a.card, a.wa-btn, .contact-info a");
-        if (!link) return;
-        e.preventDefault();
-        targetUrl = link.getAttribute("href");
-        const titleEl = link.querySelector("h3");
-        selectedProduct = titleEl ? titleEl.textContent.trim() : (link.textContent.trim() || "General Inquiry");
-        document.getElementById("px-prod-label").textContent = "Deal: " + selectedProduct + " — Apni details enter karein:";
-        overlay.style.display = "flex";
-      }, true);
+      // Agar user ne pehle hi details bhar di hain, toh seedha unlock karein
+      if (localStorage.getItem("px_lead_submitted") === "1") {
+        overlay.style.display = "none";
+        document.body.classList.remove("locked");
+      }
 
-      document.getElementById("px-close").onclick = function () { overlay.style.display = "none"; };
-      overlay.onclick = function (e) { if (e.target === overlay) overlay.style.display = "none"; };
+      // Render products immediately behind blur
+      renderGrid(products.indian);
 
       document.getElementById("px-lead-form").onsubmit = async function (e) {
         e.preventDefault();
         const btn = document.getElementById("px-submit");
-        btn.textContent = "Saving...";
+        btn.textContent = "Unlocking Deals...";
         btn.disabled = true;
 
+        const nameVal = document.getElementById("px-name").value.trim();
+        const phoneVal = document.getElementById("px-phone").value.trim();
+        const emailVal = document.getElementById("px-email").value.trim();
+        const cityVal = document.getElementById("px-city").value.trim();
+        const stateVal = document.getElementById("px-state").value.trim();
+
         const payload = {
-          name: document.getElementById("px-name").value.trim(),
-          phone: document.getElementById("px-phone").value.trim(),
-          email: document.getElementById("px-email").value.trim(),
-          product: selectedProduct
+          name: nameVal,
+          phone: phoneVal,
+          email: emailVal,
+          city: cityVal,
+          state: stateVal,
+          product: "Website Entry (Popup Gate)",
+          status: "New"
         };
 
         try {
@@ -709,14 +726,13 @@
           console.error("CRM Error:", err);
         }
 
-        overlay.style.display = "none";
-        btn.textContent = "Continue to Deal →";
-        btn.disabled = false;
-        e.target.reset();
+        localStorage.setItem("px_lead_submitted", "1");
+        localStorage.setItem("px_user_name", nameVal);
 
-        if (targetUrl) {
-          window.open(targetUrl, "_blank");
-        }
+        // Unlock website & re-render product WhatsApp links with customer's name
+        overlay.style.display = "none";
+        document.body.classList.remove("locked");
+        renderGrid(products[currentCat]);
       };
     })();
   </script>
