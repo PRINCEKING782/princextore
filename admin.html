@@ -1,0 +1,444 @@
+admin.html
+100%
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PRINCEXTORE — CRM Analytics Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --primary: #0f2547;
+      --accent: #1d63dc;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+    }
+    body.dark {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --primary: #3b82f6;
+      --accent: #60a5fa;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --border: #334155;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Plus Jakarta Sans', sans-serif; }
+    body { background: var(--bg); color: var(--text); min-height: 100vh; }
+
+    /* Password Lock */
+    #lockScreen {
+      position: fixed; inset: 0; background: #0f2547; display: flex;
+      align-items: center; justify-content: center; z-index: 9999; padding: 16px;
+    }
+    .lock-card {
+      background: #fff; color: #0f2547; width: 100%; max-width: 380px;
+      padding: 32px; border-radius: 16px; text-align: center; box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+    }
+    .lock-card h2 { font-family: 'DM Serif Display', serif; font-size: 28px; margin-bottom: 6px; }
+    .lock-card p { font-size: 13.5px; color: #64748b; margin-bottom: 20px; }
+    .lock-card input {
+      width: 100%; padding: 12px 14px; border: 1.5px solid #cbd5e1;
+      border-radius: 10px; font-size: 15px; margin-bottom: 12px; outline: none;
+    }
+    .lock-card button {
+      width: 100%; padding: 12px; background: #0f2547; color: #fff; border: none;
+      border-radius: 10px; font-weight: 700; font-size: 15px; cursor: pointer;
+    }
+
+    /* Navbar */
+    header {
+      background: var(--card); border-bottom: 1px solid var(--border);
+      padding: 14px 28px; display: flex; align-items: center; justify-content: space-between;
+      position: sticky; top: 0; z-index: 50; flex-wrap: wrap; gap: 12px;
+    }
+    .brand { font-family: 'DM Serif Display', serif; font-size: 24px; color: var(--primary); }
+    .header-actions { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+    .btn {
+      padding: 8px 14px; border-radius: 8px; border: 1px solid var(--border);
+      background: var(--card); color: var(--text); font-size: 13px; font-weight: 600; cursor: pointer;
+    }
+    .btn-primary { background: #0f2547; color: #fff; border-color: #0f2547; }
+    .btn-primary:hover { opacity: 0.92; }
+
+    .container { max-width: 1320px; margin: 24px auto; padding: 0 24px 60px; }
+
+    /* KPI Row */
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 14px; margin-bottom: 22px; }
+    .kpi-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+      padding: 16px 18px; box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+    }
+    .kpi-card .label { font-size: 12px; color: var(--muted); font-weight: 700; margin-bottom: 6px; }
+    .kpi-card .val { font-size: 26px; font-weight: 800; color: var(--text); }
+    .kpi-card .sub { font-size: 11px; margin-top: 4px; font-weight: 600; color: #16a34a; }
+
+    /* Charts Row */
+    .charts-grid { display: grid; grid-template-columns: 1.5fr 1fr; gap: 18px; margin-bottom: 22px; }
+    @media (max-width: 900px) { .charts-grid { grid-template-columns: 1fr; } }
+    .chart-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 20px;
+    }
+    .chart-card h3 { font-size: 15px; font-weight: 700; margin-bottom: 14px; }
+    .chart-wrap { position: relative; height: 240px; }
+
+    /* Table Card */
+    .table-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 14px; overflow: hidden;
+    }
+    .table-toolbar {
+      padding: 16px 20px; border-bottom: 1px solid var(--border);
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+    }
+    .filters { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+    .filters input, .filters select {
+      padding: 8px 12px; border: 1px solid var(--border); border-radius: 8px;
+      background: var(--bg); color: var(--text); font-size: 13px; outline: none;
+    }
+    .table-scroll { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+    th, td { padding: 12px 14px; text-align: left; border-bottom: 1px solid var(--border); white-space: nowrap; }
+    th { font-size: 12px; text-transform: uppercase; letter-spacing: 0.4px; color: var(--muted); font-weight: 700; background: var(--bg); }
+    select.status-select {
+      padding: 5px 8px; border-radius: 6px; font-size: 12px; font-weight: 700;
+      border: 1px solid var(--border); cursor: pointer; outline: none;
+    }
+    .st-new { background: #dbeafe; color: #1d4ed8; }
+    .st-contected { background: #fef3c7; color: #b45309; }
+    .st-closed { background: #dcfce7; color: #15803d; }
+    .st-onworking { background: #f3e8ff; color: #7e22ce; }
+    .st-product { background: #fce7f3; color: #be185d; }
+
+    .action-btn {
+      display: inline-flex; align-items: center; gap: 4px; padding: 5px 10px;
+      border-radius: 6px; text-decoration: none; font-size: 12px; font-weight: 700; margin-right: 4px;
+    }
+    .wa { background: #dcfce7; color: #15803d; }
+    .call { background: #dbeafe; color: #1d4ed8; }
+    .empty { text-align: center; padding: 40px; color: var(--muted); }
+  </style>
+</head>
+<body>
+
+  <!-- Password Lock Screen -->
+  <div id="lockScreen">
+    <div class="lock-card">
+      <h2>PRINCEXTORE</h2>
+      <p>CRM Admin Dashboard — Login karein</p>
+      <input type="password" id="adminPass" placeholder="Enter Admin Password" onkeypress="if(event.key==='Enter') unlock()" />
+      <button onclick="unlock()">Open Dashboard →</button>
+      <p id="errMsg" style="color:#e11d48;margin-top:10px;display:none;font-size:13px;">Galat password! Dobara try karein.</p>
+    </div>
+  </div>
+
+  <header>
+    <div class="brand">PRINCEXTORE CRM Dashboard</div>
+    <div class="header-actions">
+      <button class="btn" onclick="document.body.classList.toggle('dark')">🌓 Theme</button>
+      <button class="btn" onclick="loadLeads()">🔄 Refresh</button>
+      <button class="btn btn-primary" onclick="exportCSV()">⬇ Export CSV</button>
+    </div>
+  </header>
+
+  <div class="container">
+    <!-- KPIs -->
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="label">Total Leads</div>
+        <div class="val" id="kpiTotal">0</div>
+        <div class="sub">All Time</div>
+      </div>
+      <div class="kpi-card">
+        <div class="label">Today's Leads</div>
+        <div class="val" id="kpiToday">0</div>
+        <div class="sub">Live Count</div>
+      </div>
+      <div class="kpi-card">
+        <div class="label">1. New</div>
+        <div class="val" id="kpiNew">0</div>
+        <div class="sub" style="color:#1d4ed8;">Pending Action</div>
+      </div>
+      <div class="kpi-card">
+        <div class="label">2. Contected</div>
+        <div class="val" id="kpiContected">0</div>
+        <div class="sub" style="color:#b45309;">Follow-up</div>
+      </div>
+      <div class="kpi-card">
+        <div class="label">3. Closed</div>
+        <div class="val" id="kpiClosed">0</div>
+        <div class="sub" style="color:#15803d;">Completed</div>
+      </div>
+      <div class="kpi-card">
+        <div class="label">4. On Working</div>
+        <div class="val" id="kpiWorking">0</div>
+        <div class="sub" style="color:#7e22ce;">In Progress</div>
+      </div>
+      <div class="kpi-card">
+        <div class="label">5. Product</div>
+        <div class="val" id="kpiProduct">0</div>
+        <div class="sub" style="color:#be185d;">Product Inquiry</div>
+      </div>
+    </div>
+
+    <!-- Charts -->
+    <div class="charts-grid">
+      <div class="chart-card">
+        <h3>Daily Leads Volume (Last 7 Days)</h3>
+        <div class="chart-wrap"><canvas id="dailyChart"></canvas></div>
+      </div>
+      <div class="chart-card">
+        <h3>Status Breakdown</h3>
+        <div class="chart-wrap"><canvas id="statusChart"></canvas></div>
+      </div>
+    </div>
+
+    <!-- Leads Table -->
+    <div class="table-card">
+      <div class="table-toolbar">
+        <h3>Live Leads</h3>
+        <div class="filters">
+          <input type="text" id="searchBox" placeholder="Search name, phone, city, state..." onkeyup="renderTable()" />
+          <select id="statusFilter" onchange="renderTable()">
+            <option value="ALL">All Status</option>
+            <option value="New">1. New</option>
+            <option value="Contected">2. Contected</option>
+            <option value="Closed">3. Closed</option>
+            <option value="On Working">4. On Working</option>
+            <option value="Product">5. Product</option>
+          </select>
+          <select id="dateFilter" onchange="renderTable()">
+            <option value="ALL">All Dates</option>
+            <option value="TODAY">Today</option>
+            <option value="7D">Last 7 Days</option>
+          </select>
+        </div>
+      </div>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>Date / Time</th>
+              <th>Customer Name</th>
+              <th>Phone</th>
+              <th>Email</th>
+              <th>City</th>
+              <th>State</th>
+              <th>Product</th>
+              <th>Status</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="leadsBody">
+            <tr><td colspan="9" class="empty">Loading live leads...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const CRM_API = "https://script.google.com/macros/s/AKfycbyHQWlZ_b1A7FF_PlKjH2ZDlkHCsLIvZ1Cof9wWYnE4nD1uViyL0IJ49V77dzlK79WTXQ/exec";
+    const ADMIN_PASS = "prince123"; // <-- Yahan apna password change kar sakte ho
+
+    const STATUS_OPTIONS = ["New", "Contected", "Closed", "On Working", "Product"];
+    let allLeads = [];
+    let dailyChartObj = null;
+    let statusChartObj = null;
+
+    function unlock() {
+      const val = document.getElementById("adminPass").value;
+      if (val === ADMIN_PASS) {
+        document.getElementById("lockScreen").style.display = "none";
+        loadLeads();
+      } else {
+        document.getElementById("errMsg").style.display = "block";
+      }
+    }
+
+    async function loadLeads() {
+      const tbody = document.getElementById("leadsBody");
+      tbody.innerHTML = `<tr><td colspan="9" class="empty">Loading live data from Google Sheet...</td></tr>`;
+      try {
+        const res = await fetch(CRM_API);
+        const data = await res.json();
+        allLeads = Array.isArray(data) ? data.reverse() : [];
+        updateKPIsAndCharts();
+        renderTable();
+      } catch (err) {
+        tbody.innerHTML = `<tr><td colspan="9" class="empty" style="color:#e11d48;">Data load nahi hua. Confirm karein ki Apps Script mein doGet() code add karke New Deployment kar diya hai.</td></tr>`;
+      }
+    }
+
+    function statusClass(s) {
+      const key = (s || "New").toLowerCase().replace(/\s+/g, "");
+      if (key.includes("contect") || key.includes("contact")) return "st-contected";
+      if (key.includes("close")) return "st-closed";
+      if (key.includes("work")) return "st-onworking";
+      if (key.includes("prod")) return "st-product";
+      return "st-new";
+    }
+
+    function updateKPIsAndCharts() {
+      const todayStr = new Date().toISOString().slice(0, 10);
+      let cToday = 0, cNew = 0, cCon = 0, cCls = 0, cWrk = 0, cPrd = 0;
+
+      const dayCounts = {};
+      for (let i = 6; i >= 0; i--) {
+        const d = new Date();
+        d.setDate(d.getDate() - i);
+        dayCounts[d.toISOString().slice(0, 10)] = 0;
+      }
+
+      allLeads.forEach(l => {
+        const dStr = l.timestamp ? new Date(l.timestamp).toISOString().slice(0, 10) : "";
+        if (dStr === todayStr) cToday++;
+        if (dayCounts[dStr] !== undefined) dayCounts[dStr]++;
+
+        const st = (l.status || "New").toLowerCase();
+        if (st.includes("contect") || st.includes("contact")) cCon++;
+        else if (st.includes("close")) cCls++;
+        else if (st.includes("work")) cWrk++;
+        else if (st.includes("prod")) cPrd++;
+        else cNew++;
+      });
+
+      document.getElementById("kpiTotal").textContent = allLeads.length;
+      document.getElementById("kpiToday").textContent = cToday;
+      document.getElementById("kpiNew").textContent = cNew;
+      document.getElementById("kpiContected").textContent = cCon;
+      document.getElementById("kpiClosed").textContent = cCls;
+      document.getElementById("kpiWorking").textContent = cWrk;
+      document.getElementById("kpiProduct").textContent = cPrd;
+
+      // Daily Chart
+      const labels = Object.keys(dayCounts).map(d => d.slice(5));
+      const values = Object.values(dayCounts);
+      if (dailyChartObj) dailyChartObj.destroy();
+      dailyChartObj = new Chart(document.getElementById("dailyChart"), {
+        type: "line",
+        data: {
+          labels,
+          datasets: [{
+            label: "Leads",
+            data: values,
+            borderColor: "#1d63dc",
+            backgroundColor: "rgba(29,99,220,0.12)",
+            fill: true,
+            tension: 0.35,
+            borderWidth: 2.5
+          }]
+        },
+        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } } }
+      });
+
+      // Status Donut Chart
+      if (statusChartObj) statusChartObj.destroy();
+      statusChartObj = new Chart(document.getElementById("statusChart"), {
+        type: "doughnut",
+        data: {
+          labels: ["New", "Contected", "Closed", "On Working", "Product"],
+          datasets: [{
+            data: [cNew, cCon, cCls, cWrk, cPrd],
+            backgroundColor: ["#2563eb", "#f59e0b", "#16a34a", "#9333ea", "#db2777"]
+          }]
+        },
+        options: { responsive: true, maintainAspectRatio: false }
+      });
+    }
+
+    function getFilteredLeads() {
+      const q = document.getElementById("searchBox").value.toLowerCase().trim();
+      const sf = document.getElementById("statusFilter").value;
+      const df = document.getElementById("dateFilter").value;
+      const now = new Date();
+      const todayStr = now.toISOString().slice(0, 10);
+
+      return allLeads.filter(l => {
+        const text = `${l.name} ${l.phone} ${l.email} ${l.city} ${l.state} ${l.product}`.toLowerCase();
+        if (q && !text.includes(q)) return false;
+        const st = l.status || "New";
+        if (sf !== "ALL" && st.toLowerCase() !== sf.toLowerCase()) return false;
+        if (df !== "ALL" && l.timestamp) {
+          const d = new Date(l.timestamp);
+          if (df === "TODAY" && d.toISOString().slice(0, 10) !== todayStr) return false;
+          if (df === "7D" && (now - d) / 86400000 > 7) return false;
+        }
+        return true;
+      });
+    }
+
+    function renderTable() {
+      const list = getFilteredLeads();
+      const tbody = document.getElementById("leadsBody");
+      if (!list.length) {
+        tbody.innerHTML = `<tr><td colspan="9" class="empty">Koi matching lead nahi mili.</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = list.map(l => {
+        const dt = l.timestamp ? new Date(l.timestamp).toLocaleString("en-IN", { dateStyle: "short", timeStyle: "short" }) : "-";
+        const cleanPhone = String(l.phone || "").replace(/[^0-9]/g, "");
+        const waPhone = cleanPhone.length === 10 ? "91" + cleanPhone : cleanPhone;
+        const opts = STATUS_OPTIONS.map(o => `<option value="${o}" ${(l.status || "New") === o ? "selected" : ""}>${o}</option>`).join("");
+        return `
+          <tr>
+            <td>${dt}</td>
+            <td><strong>${l.name || "-"}</strong></td>
+            <td>${l.phone || "-"}</td>
+            <td>${l.email || "-"}</td>
+            <td>${l.city || "-"}</td>
+            <td>${l.state || "-"}</td>
+            <td>${l.product || "-"}</td>
+            <td>
+              <select class="status-select ${statusClass(l.status)}" onchange="changeStatus(${l.row}, this)">
+                ${opts}
+              </select>
+            </td>
+            <td>
+              <a class="action-btn wa" href="https://wa.me/${waPhone}?text=${encodeURIComponent('Hi ' + (l.name || '') + ', thanks for visiting PRINCEXTORE!')}" target="_blank">WhatsApp</a>
+              <a class="action-btn call" href="tel:${cleanPhone}">Call</a>
+            </td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    async function changeStatus(row, selectEl) {
+      const newStatus = selectEl.value;
+      selectEl.className = "status-select " + statusClass(newStatus);
+      const item = allLeads.find(x => x.row === row);
+      if (item) item.status = newStatus;
+      updateKPIsAndCharts();
+      try {
+        await fetch(CRM_API, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ action: "updateStatus", row: row, status: newStatus })
+        });
+      } catch (e) {
+        console.error(e);
+      }
+    }
+
+    function exportCSV() {
+      const list = getFilteredLeads();
+      const headers = ["Timestamp", "Name", "Phone", "Email", "City", "State", "Product", "Status"];
+      const rows = list.map(l => [l.timestamp, l.name, l.phone, l.email, l.city, l.state, l.product, l.status]
+        .map(v => `"${String(v || "").replace(/"/g, '""')}"`).join(","));
+      const csv = [headers.join(","), ...rows].join("\n");
+      const blob = new Blob([csv], { type: "text/csv" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "princextore-leads.csv";
+      a.click();
+    }
+  </script>
+</body>
+</html>
+Displaying admin.html.
