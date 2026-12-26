@@ -145,10 +145,8 @@
     .grid-5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; }
     @media (max-width: 1024px) { .grid-5 { grid-template-columns: repeat(2, 1fr); } }
 
-    /* Footer */
     footer { background: #f4f7fb; border-top: 1px solid #d5e0ee; padding: 30px 32px; color: #334155; margin-top: auto; text-align: center; font-size: 13px; }
 
-    /* Entry Gate Popup */
     #px-overlay {
       position: fixed; inset: 0; background: rgba(15,37,71,0.72); display: flex;
       align-items: center; justify-content: center; z-index: 99999; padding: 16px; backdrop-filter: blur(6px);
@@ -370,7 +368,7 @@
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
-    function openProductPage(p) {
+    async function openProductPage(p) {
       // Log product view in CRM
       sendToCRM({
         name: localStorage.getItem("px_user_name") || "Customer",
@@ -390,9 +388,21 @@
       document.getElementById("pdName").textContent = p.name;
       document.getElementById("pdDesc").textContent = p.desc;
 
-      // Match plans added in CRM
-      const plans = crmPlans.filter(pl => pl.product.toLowerCase() === p.name.toLowerCase());
       const planWrap = document.getElementById("pdPlans");
+      planWrap.innerHTML = `<span style="color:#64748b;font-size:13.5px;">Loading plans...</span>`;
+
+      // Always fetch latest plans if empty
+      if (!crmPlans.length) {
+        try {
+          const res = await fetch(CRM_SCRIPT_URL + "?type=products");
+          const data = await res.json();
+          if (Array.isArray(data)) crmPlans = data;
+        } catch (e) { console.error(e); }
+      }
+
+      // Match ignoring extra spaces and capitalization
+      const targetName = p.name.trim().toLowerCase();
+      const plans = crmPlans.filter(pl => String(pl.product || "").trim().toLowerCase() === targetName);
       planWrap.innerHTML = "";
 
       if (plans.length) {
