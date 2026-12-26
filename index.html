@@ -111,13 +111,17 @@
     }
     .pd-logo-wrap svg { width: 100%; height: 100%; }
     .pd-info h2 { font-family: 'Lobster Two', cursive; font-size: 38px; color: var(--primary); margin-bottom: 8px; }
-    .pd-info .pd-desc { font-size: 15px; color: var(--text-muted); margin-bottom: 22px; }
+    .pd-info .pd-desc { font-size: 15px; color: var(--text-muted); margin-bottom: 18px; }
+    .pd-plan-desc {
+      display: none; background: #eef2ff; border-left: 4px solid var(--accent-blue);
+      padding: 12px 14px; border-radius: 8px; font-size: 13.5px; color: #1e293b;
+      margin-bottom: 18px; line-height: 1.5; white-space: pre-line;
+    }
     .plan-label { font-size: 13px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.6px; color: var(--primary); margin-bottom: 10px; }
-    .plan-pills { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 22px; }
+    .plan-pills { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 20px; }
     .plan-pill {
       padding: 11px 20px; border-radius: 10px; border: 2px solid #cbd5e1;
       background: #fff; color: #1e293b; font-size: 14px; font-weight: 700; cursor: pointer;
-      transition: all 0.15s;
     }
     .plan-pill.selected { border-color: var(--primary); background: var(--primary); color: #fff; }
     .plan-pill.oos { opacity: 0.55; border-style: dashed; }
@@ -146,6 +150,7 @@
     @media (max-width: 1024px) { .grid-5 { grid-template-columns: repeat(2, 1fr); } }
 
     footer { background: #f4f7fb; border-top: 1px solid #d5e0ee; padding: 30px 32px; color: #334155; margin-top: auto; text-align: center; font-size: 13px; }
+    footer a { color: #0088cc; font-weight: 700; text-decoration: none; }
 
     #px-overlay {
       position: fixed; inset: 0; background: rgba(15,37,71,0.72); display: flex;
@@ -170,7 +175,6 @@
 </head>
 <body class="locked">
 
-  <!-- ENTRY GATE POPUP -->
   <div id="px-overlay">
     <div id="px-modal">
       <div class="modal-brand">PRINCEXTORE</div>
@@ -189,7 +193,6 @@
     </div>
   </div>
 
-  <!-- HEADER -->
   <header>
     <div class="header-inner">
       <div class="header-top">
@@ -210,13 +213,13 @@
         <div class="contact-info">
           <span>PRINCE</span>
           <a href="tel:+918950137274">📞 +91 8950137274</a>
+          <a href="https://t.me/growingkid" target="_blank">✈️ Telegram</a>
         </div>
       </div>
     </div>
   </header>
 
   <main>
-    <!-- CATALOG VIEW -->
     <div id="catalogView">
       <section class="hero">
         <div class="tagline">MORE VALUE . LESS SPEND .</div>
@@ -228,7 +231,6 @@
       </div>
     </div>
 
-    <!-- PRODUCT DETAIL & PLANS VIEW -->
     <div id="productDetailView">
       <button class="back-btn" onclick="showCatalog(currentCat)">← Back to Deals</button>
       <div class="pd-card">
@@ -240,6 +242,8 @@
           <div class="plan-label">Select Plan</div>
           <div class="plan-pills" id="pdPlans"></div>
 
+          <div class="pd-plan-desc" id="pdPlanDesc"></div>
+
           <div class="price-display">
             <div>
               <div style="font-size:12px;color:var(--muted);font-weight:700;">Selected Price</div>
@@ -250,12 +254,11 @@
 
           <div class="cta-row">
             <a class="cta-wa" id="pdWaBtn" href="#" target="_blank">Order on WhatsApp</a>
-            <a class="cta-tg" id="pdTgBtn" href="#" target="_blank">Order on Telegram</a>
+            <a class="cta-tg" id="pdTgBtn" href="https://t.me/growingkid" target="_blank">Order on Telegram</a>
           </div>
         </div>
       </div>
 
-      <!-- MORE DEALS (5 SUGGESTED PRODUCTS) -->
       <div class="more-deals-wrap">
         <h3>More Deals You May Like</h3>
         <div class="grid-5" id="moreDealsGrid"></div>
@@ -263,11 +266,11 @@
     </div>
   </main>
 
-  <footer>© 2026 PRINCEXTORE. All rights reserved.</footer>
+  <footer>© 2026 PRINCEXTORE. All rights reserved. • <a href="https://t.me/growingkid" target="_blank">Telegram: @growingkid</a></footer>
 
   <script>
     const WA_NUMBER = "918950137274";
-    const TELEGRAM_USERNAME = "princextore"; // <-- Apna Telegram username yahan dal dein
+    const TELEGRAM_USERNAME = "growingkid";
     const CRM_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyHQWlZ_b1A7FF_PlKjH2ZDlkHCsLIvZ1Cof9wWYnE4nD1uViyL0IJ49V77dzlK79WTXQ/exec";
 
     let crmPlans = [];
@@ -280,12 +283,6 @@
         body: JSON.stringify(payload)
       }).catch(err => console.error(err));
     }
-
-    // Load dynamic plans from CRM Products sheet
-    fetch(CRM_SCRIPT_URL + "?type=products")
-      .then(r => r.json())
-      .then(d => { if (Array.isArray(d)) crmPlans = d; })
-      .catch(() => {});
 
     const pageHeaders = {
       indian: { title: "Your Favouraite Brands At One Place.", sub: "Pick your favourite brand to view plans & best discount." },
@@ -335,7 +332,7 @@
     function makeCardEl(p) {
       const div = document.createElement("div");
       div.className = `card ${p.color}`;
-      div.onclick = () => openProductPage(p);
+      div.onclick = () => openProductPage(p, true);
       div.innerHTML = `
         <div class="logo-box" style="background:${p.bg};"><svg viewBox="0 0 100 100">${p.svg}</svg></div>
         <h3>${p.name}</h3>
@@ -348,14 +345,15 @@
       const grid = document.getElementById("brandGrid");
       grid.innerHTML = "";
       if (!items.length) {
-        grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:50px;color:#64748b;">No products found. Message us on WhatsApp for custom deals!</div>`;
+        grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:50px;color:#64748b;">No products found. Message us on WhatsApp or Telegram!</div>`;
         return;
       }
       items.forEach(p => grid.appendChild(makeCardEl(p)));
     }
 
-    function showCatalog(cat, btn) {
+    function showCatalog(cat, btn, skipHash) {
       currentCat = cat;
+      if (!skipHash) location.hash = cat;
       document.getElementById("productDetailView").style.display = "none";
       document.getElementById("catalogView").style.display = "block";
       document.querySelectorAll(".nav-pills .pill").forEach(b => b.classList.remove("active"));
@@ -368,17 +366,20 @@
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
-    async function openProductPage(p) {
-      // Log product view in CRM
-      sendToCRM({
-        name: localStorage.getItem("px_user_name") || "Customer",
-        phone: localStorage.getItem("px_user_phone") || "-",
-        email: localStorage.getItem("px_user_email") || "-",
-        city: localStorage.getItem("px_user_city") || "-",
-        state: localStorage.getItem("px_user_state") || "-",
-        product: p.name,
-        status: "Product"
-      });
+    async function openProductPage(p, logToCrm) {
+      location.hash = "product=" + encodeURIComponent(p.name);
+
+      if (logToCrm) {
+        sendToCRM({
+          name: localStorage.getItem("px_user_name") || "Customer",
+          phone: localStorage.getItem("px_user_phone") || "-",
+          email: localStorage.getItem("px_user_email") || "-",
+          city: localStorage.getItem("px_user_city") || "-",
+          state: localStorage.getItem("px_user_state") || "-",
+          product: p.name,
+          status: "Product"
+        });
+      }
 
       document.getElementById("catalogView").style.display = "none";
       document.getElementById("productDetailView").style.display = "block";
@@ -389,9 +390,10 @@
       document.getElementById("pdDesc").textContent = p.desc;
 
       const planWrap = document.getElementById("pdPlans");
+      const planDescEl = document.getElementById("pdPlanDesc");
+      planDescEl.style.display = "none";
       planWrap.innerHTML = `<span style="color:#64748b;font-size:13.5px;">Loading plans...</span>`;
 
-      // Always fetch latest plans if empty
       if (!crmPlans.length) {
         try {
           const res = await fetch(CRM_SCRIPT_URL + "?type=products");
@@ -400,7 +402,6 @@
         } catch (e) { console.error(e); }
       }
 
-      // Match ignoring extra spaces and capitalization
       const targetName = p.name.trim().toLowerCase();
       const plans = crmPlans.filter(pl => String(pl.product || "").trim().toLowerCase() === targetName);
       planWrap.innerHTML = "";
@@ -420,7 +421,6 @@
         setStockAndCTAs(p, "Standard Plan", "Ask Price", "In Stock");
       }
 
-      // Render 5 Suggested "More Deals"
       const others = allProductsList().filter(x => x.name !== p.name).sort(() => 0.5 - Math.random()).slice(0, 5);
       const md = document.getElementById("moreDealsGrid");
       md.innerHTML = "";
@@ -433,6 +433,15 @@
       document.querySelectorAll(".plan-pill").forEach(b => b.classList.remove("selected"));
       btn.classList.add("selected");
       document.getElementById("pdPrice").textContent = "₹" + pl.price;
+
+      const planDescEl = document.getElementById("pdPlanDesc");
+      if (pl.description && pl.description.trim()) {
+        planDescEl.textContent = pl.description;
+        planDescEl.style.display = "block";
+      } else {
+        planDescEl.style.display = "none";
+      }
+
       setStockAndCTAs(p, pl.plan, "₹" + pl.price, pl.stock);
     }
 
@@ -464,14 +473,30 @@
       renderGrid(allProductsList().filter(p => p.name.toLowerCase().includes(q) || p.desc.toLowerCase().includes(q)));
     }
 
-    // Entry Gate Logic
+    function restoreRouteFromHash() {
+      const h = location.hash.replace(/^#/, "");
+      if (h.startsWith("product=")) {
+        const pName = decodeURIComponent(h.slice(8)).toLowerCase();
+        const found = allProductsList().find(x => x.name.toLowerCase() === pName);
+        if (found) { openProductPage(found, false); return; }
+      }
+      if (["indian", "usa", "ai", "gift", "other"].includes(h)) {
+        showCatalog(h, null, true);
+      } else {
+        showCatalog("indian", null, true);
+      }
+    }
+
+    window.addEventListener("hashchange", restoreRouteFromHash);
+
     (function () {
       const overlay = document.getElementById("px-overlay");
       if (localStorage.getItem("px_lead_submitted") === "1") {
         overlay.style.display = "none";
         document.body.classList.remove("locked");
       }
-      renderGrid(products.indian);
+
+      restoreRouteFromHash();
 
       document.getElementById("px-lead-form").onsubmit = async function (e) {
         e.preventDefault();

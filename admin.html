@@ -20,7 +20,6 @@
     * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Plus Jakarta Sans', sans-serif; }
     body { background: var(--bg); color: var(--text); min-height: 100vh; }
 
-    /* Password Lock */
     #lockScreen {
       position: fixed; inset: 0; background: #0f2547; display: flex;
       align-items: center; justify-content: center; z-index: 9999; padding: 16px;
@@ -40,7 +39,6 @@
       border-radius: 10px; font-weight: 700; font-size: 15px; cursor: pointer;
     }
 
-    /* Header */
     header {
       background: var(--card); border-bottom: 1px solid var(--border);
       padding: 14px 28px; display: flex; align-items: center; justify-content: space-between;
@@ -55,15 +53,13 @@
     .btn-primary { background: #0f2547; color: #fff; border-color: #0f2547; }
     .btn-danger { background: #fee2e2; color: #b91c1c; border-color: #fecaca; }
 
-    /* Navigation Page Tabs */
     .tabs-bar {
       max-width: 1320px; margin: 18px auto 0; padding: 0 24px;
       display: flex; gap: 8px; flex-wrap: wrap;
     }
     .tab-btn {
       padding: 9px 16px; border-radius: 10px; border: 1px solid var(--border);
-      background: var(--card); color: var(--text); font-size: 13px; font-weight: 700;
-      cursor: pointer; transition: all 0.15s;
+      background: var(--card); color: var(--text); font-size: 13px; font-weight: 700; cursor: pointer;
     }
     .tab-btn.active { background: #0f2547; color: #fff; border-color: #0f2547; }
     .tab-btn .cnt {
@@ -73,8 +69,6 @@
     .tab-btn.active .cnt { background: rgba(255,255,255,0.22); }
 
     .container { max-width: 1320px; margin: 16px auto 60px; padding: 0 24px; }
-
-    /* Table Card */
     .table-card {
       background: var(--card); border: 1px solid var(--border); border-radius: 14px; overflow: hidden;
     }
@@ -82,7 +76,7 @@
       padding: 16px 20px; border-bottom: 1px solid var(--border);
       display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
     }
-    .table-toolbar input, .table-toolbar select {
+    .table-toolbar input {
       padding: 8px 12px; border: 1px solid var(--border); border-radius: 8px;
       background: var(--bg); color: var(--text); font-size: 13px; outline: none;
     }
@@ -111,19 +105,18 @@
     .call { background: #dbeafe; color: #1d4ed8; }
     .empty { text-align: center; padding: 40px; color: var(--muted); }
 
-    /* Product Manager Form */
     .pm-form {
-      display: grid; grid-template-columns: 1.3fr 1.2fr 1fr 1fr auto; gap: 10px;
+      display: grid; grid-template-columns: 1.2fr 1fr 0.8fr 0.9fr auto; gap: 10px;
       padding: 18px 20px; background: #f8fafc; border-bottom: 1px solid var(--border);
     }
+    .pm-form .pm-desc-row { grid-column: 1 / -1; }
     @media (max-width: 850px) { .pm-form { grid-template-columns: 1fr 1fr; } }
-    .pm-form input, .pm-form select {
-      padding: 10px 12px; border: 1.5px solid #cbd5e1; border-radius: 8px; font-size: 13.5px; outline: none;
+    .pm-form input, .pm-form select, .pm-form textarea {
+      width: 100%; padding: 10px 12px; border: 1.5px solid #cbd5e1; border-radius: 8px; font-size: 13.5px; outline: none;
     }
     .badge-in { background: #dcfce7; color: #15803d; padding: 4px 10px; border-radius: 20px; font-size: 12px; font-weight: 700; }
     .badge-out { background: #fee2e2; color: #b91c1c; padding: 4px 10px; border-radius: 20px; font-size: 12px; font-weight: 700; }
 
-    /* Modal */
     .modal-overlay {
       position: fixed; inset: 0; background: rgba(15,37,71,0.6); display: none;
       align-items: center; justify-content: center; z-index: 9999; padding: 16px;
@@ -143,7 +136,6 @@
 </head>
 <body>
 
-  <!-- Lock Screen -->
   <div id="lockScreen">
     <div class="lock-card">
       <h2>PRINCEXTORE</h2>
@@ -162,7 +154,6 @@
     </div>
   </header>
 
-  <!-- Separate Page Tabs -->
   <div class="tabs-bar">
     <button class="tab-btn active" onclick="switchTab('ALL', this)">All Leads <span class="cnt" id="cntALL">0</span></button>
     <button class="tab-btn" onclick="switchTab('New', this)">1. New <span class="cnt" id="cntNew">0</span></button>
@@ -174,7 +165,6 @@
   </div>
 
   <div class="container">
-    <!-- LEADS SECTION -->
     <div class="table-card" id="leadsSection">
       <div class="table-toolbar">
         <h3 id="leadsHeading">All Leads</h3>
@@ -202,22 +192,24 @@
       </div>
     </div>
 
-    <!-- MANAGE PRODUCTS SECTION -->
     <div class="table-card" id="productsSection" style="display:none;">
       <div class="table-toolbar">
         <h3>Manage Product Plans &amp; Stock</h3>
-        <span style="font-size:12.5px;color:var(--muted);">Jo plans aap yahan add karoge, wo website par customer ko dikhenge.</span>
+        <span style="font-size:12.5px;color:var(--muted);">Description optional hai — zaroori nahi har product ki daali jaye.</span>
       </div>
       <form class="pm-form" id="planForm" onsubmit="savePlan(event)">
         <input type="hidden" id="pmRow" value="" />
-        <input type="text" id="pmProduct" placeholder="Product Name (e.g. Linkedin)" required />
-        <input type="text" id="pmPlan" placeholder="Plan (e.g. 1 Month, 2 Month)" required />
-        <input type="number" id="pmPrice" placeholder="Price in ₹ (e.g. 299)" required />
+        <input type="text" id="pmProduct" placeholder="Product Name (e.g. Amazon Prime)" required />
+        <input type="text" id="pmPlan" placeholder="Plan (e.g. 6 Months)" required />
+        <input type="number" id="pmPrice" placeholder="Price ₹" required />
         <select id="pmStock">
           <option value="In Stock">In Stock</option>
           <option value="Out of Stock">Out of Stock</option>
         </select>
         <button type="submit" class="btn btn-primary" id="pmSaveBtn">+ Save Plan</button>
+        <div class="pm-desc-row">
+          <textarea id="pmDesc" rows="2" placeholder="Optional Description (e.g. Private account, 4K Ultra HD, full warranty...)"></textarea>
+        </div>
       </form>
       <div class="table-scroll">
         <table>
@@ -226,19 +218,19 @@
               <th>Product</th>
               <th>Plan</th>
               <th>Price (₹)</th>
-              <th>Stock Status</th>
+              <th>Stock</th>
+              <th>Description</th>
               <th>Actions</th>
             </tr>
           </thead>
           <tbody id="productsBody">
-            <tr><td colspan="5" class="empty">Loading product plans...</td></tr>
+            <tr><td colspan="6" class="empty">Loading product plans...</td></tr>
           </tbody>
         </table>
       </div>
     </div>
   </div>
 
-  <!-- EDIT LEAD MODAL -->
   <div class="modal-overlay" id="editModal">
     <div class="modal-box">
       <h3>Edit Lead Details</h3>
@@ -250,14 +242,8 @@
       <label>Email</label>
       <input type="text" id="edEmail" />
       <div style="display:flex;gap:10px;">
-        <div style="flex:1;">
-          <label>City</label>
-          <input type="text" id="edCity" />
-        </div>
-        <div style="flex:1;">
-          <label>State</label>
-          <input type="text" id="edState" />
-        </div>
+        <div style="flex:1;"><label>City</label><input type="text" id="edCity" /></div>
+        <div style="flex:1;"><label>State</label><input type="text" id="edState" /></div>
       </div>
       <div class="modal-actions">
         <button class="btn" onclick="closeEditModal()">Cancel</button>
@@ -284,16 +270,12 @@
       }
     }
 
-    function refreshAll() {
-      loadLeads();
-      loadPlans();
-    }
+    function refreshAll() { loadLeads(); loadPlans(); }
 
     function switchTab(tab, btn) {
       activeTab = tab;
       document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
       if (btn) btn.classList.add("active");
-
       if (tab === "MANAGE_PRODUCTS") {
         document.getElementById("leadsSection").style.display = "none";
         document.getElementById("productsSection").style.display = "block";
@@ -359,13 +341,11 @@
         }
         return true;
       });
-
       const tbody = document.getElementById("leadsBody");
       if (!filtered.length) {
         tbody.innerHTML = `<tr><td colspan="9" class="empty">Is section mein abhi koi entry nahi hai.</td></tr>`;
         return;
       }
-
       tbody.innerHTML = filtered.map(l => {
         const dt = l.timestamp ? new Date(l.timestamp).toLocaleString("en-IN", { dateStyle: "short", timeStyle: "short" }) : "-";
         const cleanPhone = String(l.phone || "").replace(/[^0-9]/g, "");
@@ -404,7 +384,6 @@
       });
     }
 
-    // Edit Lead Functions
     function openEditModal(l) {
       document.getElementById("edRow").value = l.row;
       document.getElementById("edName").value = l.name || "";
@@ -414,32 +393,27 @@
       document.getElementById("edState").value = l.state || "";
       document.getElementById("editModal").style.display = "flex";
     }
-    function closeEditModal() {
-      document.getElementById("editModal").style.display = "none";
-    }
+    function closeEditModal() { document.getElementById("editModal").style.display = "none"; }
+
     async function submitEditLead() {
       const row = Number(document.getElementById("edRow").value);
       const payload = {
-        action: "editLead",
-        row,
+        action: "editLead", row,
         name: document.getElementById("edName").value.trim(),
         phone: document.getElementById("edPhone").value.trim(),
         email: document.getElementById("edEmail").value.trim(),
         city: document.getElementById("edCity").value.trim(),
         state: document.getElementById("edState").value.trim()
       };
-      const item = allLeads.find(x => x.row === row);
-      if (item) Object.assign(item, payload);
       closeEditModal();
-      renderLeads();
       await fetch(CRM_API, {
         method: "POST", mode: "no-cors",
         headers: { "Content-Type": "text/plain;charset=utf-8" },
         body: JSON.stringify(payload)
       });
+      setTimeout(loadLeads, 900);
     }
 
-    // Product Plans Functions
     async function loadPlans() {
       try {
         const res = await fetch(CRM_API + "?type=products");
@@ -452,7 +426,7 @@
     function renderPlans() {
       const tbody = document.getElementById("productsBody");
       if (!allPlans.length) {
-        tbody.innerHTML = `<tr><td colspan="5" class="empty">Abhi koi plan add nahi hua. Upar form se add karein (jaise: Linkedin | 1 Month | 299).</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="6" class="empty">Abhi koi plan add nahi hua.</td></tr>`;
         return;
       }
       tbody.innerHTML = allPlans.map(p => `
@@ -461,6 +435,7 @@
           <td>${p.plan}</td>
           <td>₹${p.price}</td>
           <td><span class="${p.stock === 'Out of Stock' ? 'badge-out' : 'badge-in'}">${p.stock}</span></td>
+          <td style="max-width:240px;white-space:normal;font-size:12.5px;color:#475569;">${p.description || '-'}</td>
           <td>
             <button class="action-btn edit" onclick='editPlan(${JSON.stringify(p).replace(/'/g, "&#39;")})'>✏️ Edit</button>
             <button class="action-btn btn-danger" onclick="deletePlan(${p.row})">🗑 Delete</button>
@@ -475,6 +450,7 @@
       document.getElementById("pmPlan").value = p.plan;
       document.getElementById("pmPrice").value = p.price;
       document.getElementById("pmStock").value = p.stock;
+      document.getElementById("pmDesc").value = p.description || "";
       document.getElementById("pmSaveBtn").textContent = "Update Plan";
     }
 
@@ -487,7 +463,8 @@
         product: document.getElementById("pmProduct").value.trim(),
         plan: document.getElementById("pmPlan").value.trim(),
         price: document.getElementById("pmPrice").value.trim(),
-        stock: document.getElementById("pmStock").value
+        stock: document.getElementById("pmStock").value,
+        description: document.getElementById("pmDesc").value.trim()
       };
       document.getElementById("pmSaveBtn").textContent = "Saving...";
       await fetch(CRM_API, {
