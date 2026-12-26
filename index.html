@@ -23,363 +23,156 @@
     * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Plus Jakarta Sans', sans-serif; }
     body { background: #ffffff; color: var(--text-dark); min-height: 100vh; display: flex; flex-direction: column; }
 
-    /* Blur main content until popup is submitted */
     body.locked { overflow: hidden; }
-    body.locked header,
-    body.locked main,
-    body.locked footer {
-      filter: blur(8px);
-      pointer-events: none;
-      user-select: none;
+    body.locked header, body.locked main, body.locked footer {
+      filter: blur(8px); pointer-events: none; user-select: none;
     }
 
-    /* ==================== HEADER ==================== */
     header {
-      background: var(--bg-header);
-      padding: 16px 32px 14px;
-      border-bottom: 1px solid #d5e0ee;
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      transition: filter 0.3s ease;
+      background: var(--bg-header); padding: 16px 32px 14px;
+      border-bottom: 1px solid #d5e0ee; position: sticky; top: 0; z-index: 100;
     }
     .header-inner { max-width: 1280px; margin: 0 auto; }
     .header-top { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
     .logo {
-      font-family: 'DM Serif Display', serif;
-      font-size: 32px;
-      letter-spacing: 0.8px;
-      color: var(--primary);
-      text-decoration: none;
-      font-weight: 700;
-      white-space: nowrap;
-      cursor: pointer;
+      font-family: 'DM Serif Display', serif; font-size: 32px; letter-spacing: 0.8px;
+      color: var(--primary); text-decoration: none; font-weight: 700; cursor: pointer;
     }
     .search-box {
-      flex: 1;
-      max-width: 650px;
-      display: flex;
-      align-items: center;
-      background: #ffffff;
-      border-radius: 50px;
-      padding: 5px 5px 5px 18px;
-      box-shadow: 0 2px 10px rgba(15, 37, 71, 0.06);
+      flex: 1; max-width: 650px; display: flex; align-items: center; background: #fff;
+      border-radius: 50px; padding: 5px 5px 5px 18px; box-shadow: 0 2px 10px rgba(15,37,71,0.06);
       border: 1px solid #e2e8f0;
     }
-    .search-box svg { width: 18px; height: 18px; color: #64748b; flex-shrink: 0; }
-    .search-box input {
-      border: none;
-      outline: none;
-      width: 100%;
-      font-size: 15px;
-      color: var(--text-dark);
-      padding: 8px 12px;
-      background: transparent;
-    }
+    .search-box input { border: none; outline: none; width: 100%; font-size: 15px; padding: 8px 12px; }
     .search-box button {
-      background: var(--primary);
-      color: #ffffff;
-      border: none;
-      padding: 10px 26px;
-      border-radius: 50px;
-      font-weight: 600;
-      cursor: pointer;
-      font-size: 14px;
+      background: var(--primary); color: #fff; border: none; padding: 10px 26px;
+      border-radius: 50px; font-weight: 600; cursor: pointer; font-size: 14px;
     }
-    .search-box button:hover { background: #1a3b6e; }
-
-    .cart-btn {
-      position: relative;
-      cursor: pointer;
-      color: var(--primary);
-      background: transparent;
-      border: none;
-      display: flex;
-      align-items: center;
-      padding: 4px;
-    }
-    .cart-badge {
-      position: absolute;
-      top: -4px;
-      right: -6px;
-      background: #e11d48;
-      color: #fff;
-      font-size: 11px;
-      font-weight: 700;
-      width: 19px;
-      height: 19px;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .header-bottom {
-      margin-top: 14px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
+    .header-bottom { margin-top: 14px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
     .nav-pills { display: flex; gap: 10px; flex-wrap: wrap; }
     .pill {
-      padding: 7px 18px;
-      border-radius: 30px;
-      font-size: 13.5px;
-      font-weight: 700;
-      border: 2px solid transparent;
-      cursor: pointer;
-      color: #1f2937;
-      transition: all 0.15s ease;
+      padding: 7px 18px; border-radius: 30px; font-size: 13.5px; font-weight: 700;
+      border: 2px solid transparent; cursor: pointer; color: #1f2937;
     }
-    .pill:hover { transform: translateY(-1px); }
-    .pill.active { border-color: var(--primary); box-shadow: 0 3px 10px rgba(15, 37, 71, 0.14); }
+    .pill.active { border-color: var(--primary); box-shadow: 0 3px 10px rgba(15,37,71,0.14); }
     .pill.indian { background: #c5ede6; }
     .pill.usa { background: #f2dbf7; }
     .pill.ai { background: #fcecc4; }
     .pill.gift { background: #fce2e2; }
     .pill.other { background: #dbeafe; }
+    .contact-info { font-size: 15px; font-weight: 700; color: var(--primary); display: flex; align-items: center; gap: 10px; }
+    .contact-info a { color: var(--primary); text-decoration: none; }
 
-    .contact-info {
-      font-size: 15px;
-      font-weight: 700;
-      color: var(--primary);
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-    .contact-info a { color: var(--primary); text-decoration: none; display: inline-flex; align-items: center; gap: 4px; }
-    .contact-info a:hover { text-decoration: underline; }
-
-    /* ==================== HERO ==================== */
-    main { flex: 1; transition: filter 0.3s ease; }
+    main { flex: 1; }
     .hero { text-align: center; padding: 42px 20px 30px; }
-    .hero .tagline {
-      font-size: 14px;
-      font-weight: 800;
-      color: var(--accent-blue);
-      letter-spacing: 1.2px;
-      text-transform: uppercase;
-      margin-bottom: 10px;
-    }
-    .hero h1 { font-family: 'Lobster Two', cursive; font-size: 46px; color: #36393f; margin-bottom: 10px; line-height: 1.15; }
+    .hero .tagline { font-size: 14px; font-weight: 800; color: var(--accent-blue); letter-spacing: 1.2px; text-transform: uppercase; margin-bottom: 10px; }
+    .hero h1 { font-family: 'Lobster Two', cursive; font-size: 46px; color: #36393f; margin-bottom: 10px; }
     .hero p { font-family: 'DM Serif Display', serif; font-size: 21px; color: var(--accent-blue); }
 
-    /* ==================== GRID & CARDS ==================== */
     .container { max-width: 1280px; margin: 0 auto 56px; padding: 0 24px; }
     .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; }
     @media (max-width: 1024px) { .grid { grid-template-columns: repeat(2, 1fr); } }
     @media (max-width: 600px) { .grid { grid-template-columns: 1fr; } }
 
     .card {
-      border-radius: 14px;
-      padding: 20px 18px 26px;
-      text-align: center;
-      transition: transform 0.2s, box-shadow 0.2s;
-      cursor: pointer;
-      text-decoration: none;
-      color: inherit;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
+      border-radius: 14px; padding: 20px 18px 26px; text-align: center;
+      transition: transform 0.2s, box-shadow 0.2s; cursor: pointer;
+      display: flex; flex-direction: column; align-items: center;
     }
-    .card:hover { transform: translateY(-5px); box-shadow: 0 14px 28px rgba(15, 37, 71, 0.1); }
+    .card:hover { transform: translateY(-5px); box-shadow: 0 14px 28px rgba(15,37,71,0.1); }
     .card.mint { background: var(--card-mint); }
     .card.pink { background: var(--card-pink); }
     .card.yellow { background: var(--card-yellow); }
     .card.peach { background: var(--card-peach); }
-
     .logo-box {
-      width: 90px;
-      height: 90px;
-      border-radius: 16px;
-      background: #ffffff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.12);
-      align-self: flex-start;
-      margin-bottom: 16px;
-      overflow: hidden;
-      padding: 6px;
+      width: 90px; height: 90px; border-radius: 16px; background: #fff;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 8px 18px rgba(0,0,0,0.12); align-self: flex-start; margin-bottom: 16px; padding: 6px;
     }
     .logo-box svg { width: 100%; height: 100%; }
-
     .card h3 { font-family: 'Lobster Two', cursive; font-size: 22px; color: #2f3338; margin-bottom: 8px; }
     .card p { font-size: 13.5px; color: var(--text-muted); line-height: 1.45; }
 
-    .empty-msg {
-      grid-column: 1 / -1;
-      text-align: center;
-      padding: 60px 20px;
-      color: var(--text-muted);
-      font-size: 16px;
-      background: #f8fafc;
-      border-radius: 14px;
-      border: 1px dashed #cbd5e1;
+    /* ==================== PRODUCT DETAIL PAGE ==================== */
+    #productDetailView { display: none; max-width: 1180px; margin: 28px auto 60px; padding: 0 24px; }
+    .back-btn {
+      display: inline-flex; align-items: center; gap: 6px; padding: 9px 16px;
+      border-radius: 10px; border: 1px solid #cbd5e1; background: #fff;
+      color: var(--primary); font-weight: 700; cursor: pointer; margin-bottom: 20px; font-size: 14px;
     }
+    .pd-card {
+      background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 18px;
+      padding: 32px; display: grid; grid-template-columns: 280px 1fr; gap: 36px; align-items: start;
+    }
+    @media (max-width: 800px) { .pd-card { grid-template-columns: 1fr; } }
+    .pd-logo-wrap {
+      width: 100%; aspect-ratio: 1; border-radius: 20px; display: flex; align-items: center;
+      justify-content: center; box-shadow: 0 12px 30px rgba(15,37,71,0.1); padding: 24px;
+    }
+    .pd-logo-wrap svg { width: 100%; height: 100%; }
+    .pd-info h2 { font-family: 'Lobster Two', cursive; font-size: 38px; color: var(--primary); margin-bottom: 8px; }
+    .pd-info .pd-desc { font-size: 15px; color: var(--text-muted); margin-bottom: 22px; }
+    .plan-label { font-size: 13px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.6px; color: var(--primary); margin-bottom: 10px; }
+    .plan-pills { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 22px; }
+    .plan-pill {
+      padding: 11px 20px; border-radius: 10px; border: 2px solid #cbd5e1;
+      background: #fff; color: #1e293b; font-size: 14px; font-weight: 700; cursor: pointer;
+      transition: all 0.15s;
+    }
+    .plan-pill.selected { border-color: var(--primary); background: var(--primary); color: #fff; }
+    .plan-pill.oos { opacity: 0.55; border-style: dashed; }
+    .price-display {
+      background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 18px 22px;
+      display: flex; align-items: center; justify-content: space-between; margin-bottom: 22px; flex-wrap: wrap; gap: 10px;
+    }
+    .price-display .big-price { font-size: 32px; font-weight: 800; color: var(--primary); }
+    .stock-tag { padding: 5px 12px; border-radius: 20px; font-size: 12.5px; font-weight: 700; }
+    .stock-in { background: #dcfce7; color: #15803d; }
+    .stock-out { background: #fee2e2; color: #b91c1c; }
 
-    /* ==================== FEATURES SECTION ==================== */
-    .features-wrap {
-      max-width: 1280px;
-      margin: 20px auto 60px;
-      padding: 0 24px;
-      text-align: center;
+    .cta-row { display: flex; gap: 12px; flex-wrap: wrap; }
+    .cta-wa, .cta-tg {
+      flex: 1; min-width: 190px; padding: 14px 20px; border-radius: 10px; border: none;
+      font-size: 15px; font-weight: 700; cursor: pointer; text-decoration: none;
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
     }
-    .features-wrap .sub { font-size: 13px; letter-spacing: 1px; color: #64748b; text-transform: uppercase; font-weight: 700; margin-bottom: 6px; }
-    .features-wrap h2 { font-family: 'DM Serif Display', serif; font-size: 36px; color: #1f2937; margin-bottom: 30px; }
-    .features-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 24px;
-      align-items: center;
-    }
-    @media (max-width: 900px) { .features-grid { grid-template-columns: 1fr; } }
-    .feature-col { display: flex; flex-direction: column; gap: 28px; }
-    .feature-item h4 { font-family: 'Lobster Two', cursive; font-size: 22px; color: #1f2937; margin-bottom: 6px; }
-    .feature-item p { font-size: 14px; color: var(--text-muted); }
-    .feature-center {
-      background: linear-gradient(135deg, #f1f5f9, #e2e8f0);
-      border-radius: 16px;
-      padding: 28px;
-      box-shadow: 0 10px 24px rgba(15,37,71,0.08);
-    }
-    .feature-center h3 { font-family: 'DM Serif Display', serif; font-size: 26px; color: var(--primary); margin-bottom: 10px; }
-    .feature-center p { font-size: 14px; color: var(--text-muted); margin-bottom: 18px; }
-    .wa-btn {
-      display: inline-block;
-      background: var(--primary);
-      color: #fff;
-      padding: 11px 22px;
-      border-radius: 8px;
-      text-decoration: none;
-      font-weight: 700;
-      font-size: 14px;
-    }
+    .cta-wa { background: #16a34a; color: #fff; }
+    .cta-tg { background: #0088cc; color: #fff; }
+    .cta-disabled { opacity: 0.5; pointer-events: none; }
 
-    /* ==================== FOOTER ==================== */
-    footer {
-      background: #f4f7fb;
-      border-top: 1px solid #d5e0ee;
-      padding: 40px 32px 24px;
-      color: #334155;
-      margin-top: auto;
-      transition: filter 0.3s ease;
-    }
-    .footer-inner {
-      max-width: 1280px;
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: 1.4fr 1fr 1.2fr;
-      gap: 28px;
-      padding-bottom: 24px;
-      border-bottom: 1px solid #d5e0ee;
-    }
-    @media (max-width: 800px) { .footer-inner { grid-template-columns: 1fr; } }
-    .footer-card { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 22px; }
-    .footer-brand { font-family: 'DM Serif Display', serif; font-size: 26px; color: var(--primary); margin-bottom: 6px; display: block; }
-    .footer-card h4 { font-size: 13px; letter-spacing: 0.8px; text-transform: uppercase; color: var(--primary); margin-bottom: 14px; font-weight: 800; }
-    .footer-card p { font-size: 13.5px; color: #475569; line-height: 1.5; margin-bottom: 10px; }
-    .footer-links { display: flex; flex-direction: column; gap: 8px; }
-    .footer-links a {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 8px 12px;
-      border-radius: 8px;
-      background: #f8fafc;
-      color: #1e293b;
-      text-decoration: none;
-      font-size: 13.5px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .footer-links a:hover { background: #eaf0f8; }
-    .badges-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
-    .mini-badge { background: #eaf0f8; color: var(--primary); font-size: 11.5px; font-weight: 700; padding: 5px 10px; border-radius: 20px; }
-    .footer-bottom {
-      max-width: 1280px;
-      margin: 18px auto 0;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 10px;
-      font-size: 12.5px;
-      color: #64748b;
-    }
-    .pay-tags { display: flex; gap: 8px; }
-    .pay-tag { border: 1px solid #cbd5e1; background: #fff; padding: 3px 9px; border-radius: 5px; font-size: 11px; font-weight: 700; color: #334155; }
+    .more-deals-wrap { margin-top: 48px; }
+    .more-deals-wrap h3 { font-family: 'DM Serif Display', serif; font-size: 28px; color: var(--primary); margin-bottom: 18px; }
+    .grid-5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; }
+    @media (max-width: 1024px) { .grid-5 { grid-template-columns: repeat(2, 1fr); } }
 
-    /* ==================== FULL-SCREEN ENTRY GATE POPUP ==================== */
+    /* Footer */
+    footer { background: #f4f7fb; border-top: 1px solid #d5e0ee; padding: 30px 32px; color: #334155; margin-top: auto; text-align: center; font-size: 13px; }
+
+    /* Entry Gate Popup */
     #px-overlay {
-      position: fixed;
-      inset: 0;
-      background: rgba(15, 37, 71, 0.72);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      z-index: 99999;
-      padding: 16px;
-      backdrop-filter: blur(6px);
+      position: fixed; inset: 0; background: rgba(15,37,71,0.72); display: flex;
+      align-items: center; justify-content: center; z-index: 99999; padding: 16px; backdrop-filter: blur(6px);
     }
     #px-modal {
-      background: #ffffff;
-      width: 100%;
-      max-width: 420px;
-      border-radius: 18px;
-      padding: 32px 28px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
-      text-align: center;
-      font-family: 'Plus Jakarta Sans', Arial, sans-serif;
+      background: #fff; width: 100%; max-width: 420px; border-radius: 18px;
+      padding: 32px 28px; box-shadow: 0 24px 60px rgba(0,0,0,0.35); text-align: center;
     }
-    .modal-brand {
-      font-family: 'DM Serif Display', serif;
-      font-size: 28px;
-      color: #0f2547;
-      margin-bottom: 6px;
-    }
+    .modal-brand { font-family: 'DM Serif Display', serif; font-size: 28px; color: #0f2547; margin-bottom: 6px; }
     #px-modal h3 { color: #0f2547; font-size: 20px; margin-bottom: 6px; font-weight: 800; }
-    #px-modal p { color: #475569; font-size: 13.5px; margin-bottom: 20px; line-height: 1.45; }
+    #px-modal p { color: #475569; font-size: 13.5px; margin-bottom: 20px; }
     #px-modal input {
-      width: 100%;
-      padding: 12px 15px;
-      margin-bottom: 12px;
-      border: 1.5px solid #cbd5e1;
-      border-radius: 10px;
-      font-size: 14.5px;
-      outline: none;
+      width: 100%; padding: 12px 15px; margin-bottom: 12px; border: 1.5px solid #cbd5e1;
+      border-radius: 10px; font-size: 14.5px; outline: none;
     }
-    #px-modal input:focus { border-color: #1d63dc; }
     #px-submit {
-      width: 100%;
-      padding: 13px;
-      background: #0f2547;
-      color: #ffffff;
-      border: none;
-      border-radius: 10px;
-      font-size: 15.5px;
-      font-weight: 700;
-      cursor: pointer;
-      margin-top: 4px;
-    }
-    #px-submit:hover { background: #1a3b6e; }
-    .modal-note { font-size: 11.5px; color: #64748b; margin-top: 12px; }
-
-    @media (max-width: 768px) {
-      header { padding: 14px 16px; }
-      .header-top { flex-wrap: wrap; }
-      .search-box { order: 3; max-width: 100%; width: 100%; }
-      .hero h1 { font-size: 32px; }
-      .hero p { font-size: 17px; }
-      .logo { font-size: 26px; }
+      width: 100%; padding: 13px; background: #0f2547; color: #fff; border: none;
+      border-radius: 10px; font-size: 15.5px; font-weight: 700; cursor: pointer;
     }
   </style>
 </head>
 <body class="locked">
 
-  <!-- ==================== INSTANT ENTRY POPUP (BEFORE VIEWING PRODUCTS) ==================== -->
+  <!-- ENTRY GATE POPUP -->
   <div id="px-overlay">
     <div id="px-modal">
       <div class="modal-brand">PRINCEXTORE</div>
@@ -395,341 +188,279 @@
         </div>
         <button type="submit" id="px-submit">View All Deals →</button>
       </form>
-      <div class="modal-note">🔒 Safe &amp; secure. Koi spam nahi.</div>
     </div>
   </div>
 
-  <!-- ==================== HEADER ==================== -->
+  <!-- HEADER -->
   <header>
     <div class="header-inner">
       <div class="header-top">
-        <a class="logo" onclick="showPage('indian', document.querySelector('.pill.indian'))">PRINCEXTORE</a>
+        <a class="logo" onclick="showCatalog('indian', document.querySelector('.pill.indian'))">PRINCEXTORE</a>
         <div class="search-box">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-            <circle cx="11" cy="11" r="8"></circle>
-            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-          </svg>
           <input type="text" id="searchInput" placeholder="Search Netflix, Prime, Zee5, Linkedin..." onkeyup="filterCards()" />
           <button onclick="filterCards()">Search</button>
         </div>
-        <button class="cart-btn" title="Deals Selected" onclick="window.open('https://wa.me/918950137274?text=Hi%20Prince,%20I%20want%20to%20order%20a%20deal', '_blank')">
-          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <circle cx="9" cy="21" r="1"></circle>
-            <circle cx="20" cy="21" r="1"></circle>
-            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
-          </svg>
-          <span class="cart-badge">0</span>
-        </button>
       </div>
-
       <div class="header-bottom">
         <nav class="nav-pills">
-          <button class="pill indian active" onclick="showPage('indian', this)">Indian</button>
-          <button class="pill usa" onclick="showPage('usa', this)">USA</button>
-          <button class="pill ai" onclick="showPage('ai', this)">AI Tools</button>
-          <button class="pill gift" onclick="showPage('gift', this)">Gift Cards</button>
-          <button class="pill other" onclick="showPage('other', this)">Other Deals</button>
+          <button class="pill indian active" onclick="showCatalog('indian', this)">Indian</button>
+          <button class="pill usa" onclick="showCatalog('usa', this)">USA</button>
+          <button class="pill ai" onclick="showCatalog('ai', this)">AI Tools</button>
+          <button class="pill gift" onclick="showCatalog('gift', this)">Gift Cards</button>
+          <button class="pill other" onclick="showCatalog('other', this)">Other Deals</button>
         </nav>
         <div class="contact-info">
           <span>PRINCE</span>
           <a href="tel:+918950137274">📞 +91 8950137274</a>
-          <span>•</span>
-          <a href="https://wa.me/918950137274" target="_blank">Find Store</a>
         </div>
       </div>
     </div>
   </header>
 
-  <!-- ==================== MAIN CONTENT ==================== -->
   <main>
-    <section class="hero">
-      <div class="tagline">MORE VALUE . LESS SPEND .</div>
-      <h1 id="heroTitle">Your Favouraite Brands At One Place.</h1>
-      <p id="heroSubtitle">Pick your favourite gift card brand. Message me for the best discount.</p>
-    </section>
-
-    <div class="container">
-      <div class="grid" id="brandGrid"></div>
+    <!-- CATALOG VIEW -->
+    <div id="catalogView">
+      <section class="hero">
+        <div class="tagline">MORE VALUE . LESS SPEND .</div>
+        <h1 id="heroTitle">Your Favouraite Brands At One Place.</h1>
+        <p id="heroSubtitle">Pick your favourite brand to view plans &amp; best discount.</p>
+      </section>
+      <div class="container">
+        <div class="grid" id="brandGrid"></div>
+      </div>
     </div>
 
-    <section class="features-wrap" id="featuresSection">
-      <div class="sub">ONLINE PREMIUMS</div>
-      <h2>With Grazing Offers</h2>
-      <div class="features-grid">
-        <div class="feature-col">
-          <div class="feature-item">
-            <h4>Instant Delivery</h4>
-            <p>Immediate digital delivery with no wait time.</p>
+    <!-- PRODUCT DETAIL & PLANS VIEW -->
+    <div id="productDetailView">
+      <button class="back-btn" onclick="showCatalog(currentCat)">← Back to Deals</button>
+      <div class="pd-card">
+        <div class="pd-logo-wrap" id="pdLogo"></div>
+        <div class="pd-info">
+          <h2 id="pdName">Product Name</h2>
+          <p class="pd-desc" id="pdDesc">Description</p>
+
+          <div class="plan-label">Select Plan</div>
+          <div class="plan-pills" id="pdPlans"></div>
+
+          <div class="price-display">
+            <div>
+              <div style="font-size:12px;color:var(--muted);font-weight:700;">Selected Price</div>
+              <div class="big-price" id="pdPrice">Ask for Price</div>
+            </div>
+            <span class="stock-tag stock-in" id="pdStock">In Stock</span>
           </div>
-          <div class="feature-item">
-            <h4>Easy Redemption</h4>
-            <p>Can be easily redeemed on online platforms.</p>
-          </div>
-        </div>
-        <div class="feature-center">
-          <h3>54+ Digital Deals Ready</h3>
-          <p>OTT subscriptions, AI tools, USA deals &amp; gift cards — genuine vouchers at discounted prices.</p>
-          <a class="wa-btn" href="https://wa.me/918950137274?text=Hi%20Prince,%20I%20want%20to%20order%20now" target="_blank">Chat on WhatsApp</a>
-        </div>
-        <div class="feature-col">
-          <div class="feature-item">
-            <h4>All-In-One Variety</h4>
-            <p>Shopping, OTT entertainment, health, and financial services are all available in one place.</p>
-          </div>
-          <div class="feature-item">
-            <h4>Safe &amp; Secure</h4>
-            <p>Secure and reliable digital vouchers.</p>
+
+          <div class="cta-row">
+            <a class="cta-wa" id="pdWaBtn" href="#" target="_blank">Order on WhatsApp</a>
+            <a class="cta-tg" id="pdTgBtn" href="#" target="_blank">Order on Telegram</a>
           </div>
         </div>
       </div>
-    </section>
+
+      <!-- MORE DEALS (5 SUGGESTED PRODUCTS) -->
+      <div class="more-deals-wrap">
+        <h3>More Deals You May Like</h3>
+        <div class="grid-5" id="moreDealsGrid"></div>
+      </div>
+    </div>
   </main>
 
-  <!-- ==================== FOOTER ==================== -->
-  <footer>
-    <div class="footer-inner">
-      <div class="footer-card">
-        <span class="footer-brand">PRINCEXTORE</span>
-        <p><strong>Your Favourite Brands At One Place</strong></p>
-        <p>Instant digital subscriptions, gift cards, AI tools, and travel vouchers at genuine discount rates.</p>
-        <div class="badges-row">
-          <span class="mini-badge">Instant Delivery</span>
-          <span class="mini-badge">Safe &amp; Secure</span>
-          <span class="mini-badge">24/7 Support</span>
-        </div>
-      </div>
-
-      <div class="footer-card">
-        <h4>Quick Categories</h4>
-        <div class="footer-links">
-          <a onclick="showPage('indian', document.querySelector('.pill.indian'))">Indian Deals <span>›</span></a>
-          <a onclick="showPage('usa', document.querySelector('.pill.usa'))">USA Subscriptions <span>›</span></a>
-          <a onclick="showPage('ai', document.querySelector('.pill.ai'))">AI Tools <span>›</span></a>
-          <a onclick="showPage('gift', document.querySelector('.pill.gift'))">Gift Cards <span>›</span></a>
-          <a onclick="showPage('other', document.querySelector('.pill.other'))">Other Deals <span>›</span></a>
-        </div>
-      </div>
-
-      <div class="footer-card">
-        <h4>Connect With Us</h4>
-        <a class="wa-btn" style="width:100%;text-align:center;margin-bottom:14px;" href="https://wa.me/918950137274" target="_blank">
-          Chat on WhatsApp<br><small>+91 8950137274 • Order Now</small>
-        </a>
-        <p>📍 Sonipat, Haryana</p>
-        <p>📞 +91 8950137274</p>
-        <div class="badges-row">
-          <span class="mini-badge">Fast Response</span>
-          <span class="mini-badge">Daily Support</span>
-        </div>
-      </div>
-    </div>
-
-    <div class="footer-bottom">
-      <span>© 2026 PRINCEXTORE. All rights reserved.</span>
-      <div class="pay-tags">
-        <span class="pay-tag">UPI</span>
-        <span class="pay-tag">Visa</span>
-        <span class="pay-tag">Mastercard</span>
-        <span class="pay-tag">RuPay</span>
-      </div>
-    </div>
-  </footer>
+  <footer>© 2026 PRINCEXTORE. All rights reserved.</footer>
 
   <script>
-    const WA_BASE = "https://wa.me/918950137274?text=";
+    const WA_NUMBER = "918950137274";
+    const TELEGRAM_USERNAME = "princextore"; // <-- Apna Telegram username yahan dal dein
     const CRM_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyHQWlZ_b1A7FF_PlKjH2ZDlkHCsLIvZ1Cof9wWYnE4nD1uViyL0IJ49V77dzlK79WTXQ/exec";
 
-    // ==================== FAIL-SAFE CRM SENDER ====================
+    let crmPlans = [];
+    let currentCat = "indian";
+
     function sendToCRM(payload) {
       return fetch(CRM_SCRIPT_URL, {
-        method: "POST",
-        mode: "no-cors",
-        keepalive: true,
+        method: "POST", mode: "no-cors", keepalive: true,
         headers: { "Content-Type": "text/plain;charset=utf-8" },
         body: JSON.stringify(payload)
-      }).catch(err => console.error("CRM Error:", err));
+      }).catch(err => console.error(err));
     }
 
-    // Track EVERY visitor who opens the site (even before signup)
-    (function trackVisit() {
-      if (!sessionStorage.getItem("px_visit_logged")) {
-        sessionStorage.setItem("px_visit_logged", "1");
-        sendToCRM({
-          name: localStorage.getItem("px_user_name") || "New Visitor",
-          phone: localStorage.getItem("px_user_phone") || "-",
-          email: localStorage.getItem("px_user_email") || "-",
-          city: localStorage.getItem("px_user_city") || "-",
-          state: localStorage.getItem("px_user_state") || "-",
-          product: "Site Access (Visit)",
-          status: "New"
-        });
-      }
-    })();
+    // Load dynamic plans from CRM Products sheet
+    fetch(CRM_SCRIPT_URL + "?type=products")
+      .then(r => r.json())
+      .then(d => { if (Array.isArray(d)) crmPlans = d; })
+      .catch(() => {});
 
     const pageHeaders = {
-      indian: {
-        title: "Your Favouraite Brands At One Place.",
-        sub: "Pick your favourite gift card brand. Message me for the best discount."
-      },
-      usa: {
-        title: "USA Deals & Brands At One Place.",
-        sub: "Pick your favourite USA brand or service. Message me for the best discount."
-      },
-      ai: {
-        title: "AI Tools & Pro Software At One Place.",
-        sub: "Pick your favourite AI tool or software plan. Message me for the best discount."
-      },
-      gift: {
-        title: "Gift Cards & Vouchers At One Place.",
-        sub: "Pick your favourite gift card or salon voucher. Message me for the best discount."
-      },
-      other: {
-        title: "Other Deals.",
-        sub: "No products were found matching your selection."
-      }
+      indian: { title: "Your Favouraite Brands At One Place.", sub: "Pick your favourite brand to view plans & best discount." },
+      usa: { title: "USA Deals & Brands At One Place.", sub: "Pick your favourite USA brand or service." },
+      ai: { title: "AI Tools & Pro Software At One Place.", sub: "Pick your favourite AI tool or software plan." },
+      gift: { title: "Gift Cards & Vouchers At One Place.", sub: "Pick your favourite gift card or salon voucher." },
+      other: { title: "Other Deals.", sub: "Message us for any custom deal." }
     };
 
     const products = {
       indian: [
         { name: "Linkedin", desc: "Linkedin premium available in Good discount", color: "mint", bg: "#0a66c2", svg: `<text x="50" y="57" text-anchor="middle" fill="#fff" font-weight="800" font-size="22">Linked</text><rect x="65" y="40" width="22" height="22" rx="4" fill="#fff"/><text x="76" y="57" text-anchor="middle" fill="#0a66c2" font-weight="900" font-size="15">in</text>` },
         { name: "Meesho", desc: "Meesho Premium to avail special offers", color: "pink", bg: "#570d48", svg: `<path d="M22 60 V36 C22 25 36 22 43 32 L50 42 L57 32 C64 22 78 25 78 36 V60" fill="none" stroke="#ff5fa2" stroke-width="11" stroke-linecap="round"/><text x="50" y="83" text-anchor="middle" fill="#fff" font-weight="700" font-size="16">meesho</text>` },
-        { name: "Zee5", desc: "Zee5 prime available in good discount", color: "yellow", bg: "#fff", svg: `<circle cx="50" cy="50" r="34" fill="none" stroke="#a855f7" stroke-width="4" stroke-dasharray="18 6"/><circle cx="50" cy="50" r="26" fill="none" stroke="#ec4899" stroke-width="3"/><circle cx="50" cy="50" r="21" fill="#111"/><text x="50" y="55" text-anchor="middle" fill="#fff" font-weight="900" font-size="15">ZEE5</text>` },
-        { name: "Sonyliv", desc: "See this for latest offers for sonyliv premium", color: "peach", bg: "#141038", svg: `<text x="50" y="38" text-anchor="middle" fill="#fff" font-size="16" font-weight="700" letter-spacing="1.5">SONY</text><text x="50" y="70" text-anchor="middle" fill="#f97316" font-weight="900" font-size="30">liv</text>` },
+        { name: "Zee5", desc: "Zee5 prime available in good discount", color: "yellow", bg: "#fff", svg: `<circle cx="50" cy="50" r="34" fill="none" stroke="#a855f7" stroke-width="4" stroke-dasharray="18 6"/><circle cx="50" cy="50" r="21" fill="#111"/><text x="50" y="55" text-anchor="middle" fill="#fff" font-weight="900" font-size="15">ZEE5</text>` },
+        { name: "Sonyliv", desc: "See this for latest offers for sonyliv premium", color: "peach", bg: "#141038", svg: `<text x="50" y="38" text-anchor="middle" fill="#fff" font-size="16" font-weight="700">SONY</text><text x="50" y="70" text-anchor="middle" fill="#f97316" font-weight="900" font-size="30">liv</text>` },
         { name: "Amazon Prime", desc: "Amazon prime avail for order in discount", color: "mint", bg: "#fff", svg: `<text x="50" y="48" text-anchor="middle" font-size="16"><tspan fill="#111" font-weight="800">amazon</tspan><tspan fill="#00a8e1" font-weight="700">Prime</tspan></text><path d="M18 62 Q50 78 82 60" fill="none" stroke="#00a8e1" stroke-width="4" stroke-linecap="round"/>` },
-        { name: "Lenskart", desc: "Lenskart Membership available for 2 googles", color: "pink", bg: "#000042", svg: `<circle cx="32" cy="40" r="14" fill="none" stroke="#fff" stroke-width="5"/><circle cx="68" cy="40" r="14" fill="none" stroke="#fff" stroke-width="5"/><path d="M46 40 Q50 34 54 40" fill="none" stroke="#fff" stroke-width="5"/><text x="50" y="76" text-anchor="middle" fill="#fff" font-weight="700" font-size="16">lenskart</text>` },
-        { name: "Thyrocare", desc: "Thyrocare Premium Available in good discount", color: "yellow", bg: "#fff", svg: `<text x="50" y="50" text-anchor="middle" fill="#c8102e" font-weight="800" font-size="16">Thyrocare</text><text x="50" y="66" text-anchor="middle" fill="#374151" font-size="8.5" font-weight="600">Tests you can trust</text>` },
-        { name: "Share Market", desc: "Available membership of swing Trading , midcap", color: "peach", bg: "#fff", svg: `<rect x="18" y="62" width="12" height="18" fill="#0f5132"/><rect x="38" y="48" width="12" height="32" fill="#198754"/><rect x="58" y="34" width="12" height="46" fill="#0f5132"/><path d="M18 52 L42 36 L58 42 L80 20" fill="none" stroke="#198754" stroke-width="5" stroke-linecap="round"/>` },
-        { name: "Gemini Ai", desc: "gemini Ai feature valaible in good discount", color: "mint", bg: "#f0f7ff", svg: `<path d="M50 16 L58 42 L84 50 L58 58 L50 84 L42 58 L16 50 L42 42 Z" fill="#2563eb"/>` },
-        { name: "Gst Registration", desc: "Gst Registration now available in Same Day", color: "pink", bg: "#fff", svg: `<rect x="16" y="28" width="68" height="44" rx="8" fill="#eaf2ff" stroke="#1d4ed8" stroke-width="3"/><text x="50" y="57" text-anchor="middle" fill="#0f2547" font-weight="900" font-size="22">GST</text>` },
-        { name: "FITPASS Pro", desc: "Gym & fitness membership available now in good discount.", color: "yellow", bg: "#d9142f", svg: `<text x="50" y="56" text-anchor="middle" fill="#fff" font-weight="900" font-size="16" letter-spacing="0.5">FITPASS</text>` },
-        { name: "Jio Recharge ₹10,000 @ ₹9,000", desc: "₹10,000 Jio recharge available now at ₹9,000 — flat ₹1,000 off.", color: "peach", bg: "#fff", svg: `<circle cx="50" cy="50" r="34" fill="#0a2885"/><text x="50" y="59" text-anchor="middle" fill="#fff" font-weight="900" font-size="28">Jio</text>` },
-        { name: "Grammarly Pro", desc: "Grammarly Pro writing assistant available now in good discount.", color: "mint", bg: "#fff", svg: `<circle cx="28" cy="50" r="14" fill="#00a67e"/><text x="28" y="56" text-anchor="middle" fill="#fff" font-weight="900" font-size="16">G</text><text x="66" y="54" text-anchor="middle" fill="#111" font-weight="700" font-size="10">grammarly</text>` },
-        { name: "Airport Lounge Access", desc: "Domestic & International airport lounge access in good discount.", color: "pink", bg: "#0284c7", svg: `<path d="M20 56 L50 42 L80 28 L72 48 L50 56 L36 74 Z" fill="#fff"/><text x="50" y="84" text-anchor="middle" fill="#fff" font-weight="800" font-size="10">LOUNGE</text>` },
-        { name: "NordVPN", desc: "NordVPN fast & private security plan available in good discount.", color: "yellow", bg: "#fff", svg: `<path d="M18 68 L36 38 L50 54 L64 34 L82 68 Z" fill="#4687ff"/><text x="50" y="84" text-anchor="middle" fill="#0f2547" font-weight="800" font-size="12">NordVPN</text>` },
-        { name: "FanCode", desc: "Live cricket & sports streaming pass available in good discount.", color: "peach", bg: "#ff5a00", svg: `<text x="50" y="54" text-anchor="middle" fill="#fff" font-weight="900" font-size="34">FC</text><text x="50" y="76" text-anchor="middle" fill="#fff" font-weight="700" font-size="12">FanCode</text>` },
-        { name: "Apple Music", desc: "Ad-free Apple Music subscription available now in good discount.", color: "mint", bg: "#fa243c", svg: `<path d="M40 64 V32 L70 24 V56" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/><circle cx="33" cy="66" r="8" fill="#fff"/><circle cx="63" cy="58" r="8" fill="#fff"/>` },
-        { name: "Apple TV", desc: "Apple TV+ movies & original shows available now in good discount.", color: "pink", bg: "#fff", svg: `<text x="50" y="60" text-anchor="middle" fill="#111" font-weight="900" font-size="30">tv+</text>` },
-        { name: "Canva Pro", desc: "Canva Pro design subscription available now in good discount.", color: "yellow", bg: "linear-gradient(135deg,#00c4cc,#7d2ae8)", svg: `<circle cx="50" cy="50" r="38" fill="#00c4cc"/><text x="50" y="58" text-anchor="middle" fill="#fff" font-family="Lobster Two" font-weight="700" font-size="24">Canva</text>` },
-        { name: "Railway Lounge", desc: "Railway executive lounge access available now in good discount.", color: "peach", bg: "#fff", svg: `<rect x="26" y="24" width="48" height="44" rx="8" fill="#1e3a8a"/><rect x="34" y="34" width="32" height="16" rx="3" fill="#fff"/><circle cx="38" cy="60" r="4" fill="#fbbf24"/><circle cx="62" cy="60" r="4" fill="#fbbf24"/>` },
-        { name: "Cult.fit Elite", desc: "Cult.fit Elite gym & workout classes available in good discount.", color: "mint", bg: "#111827", svg: `<text x="50" y="56" text-anchor="middle" fill="#fff" font-weight="800" font-size="20">cult.fit</text>` },
-        { name: "Movie Ticket", desc: "Movie tickets available now in good discount.", color: "pink", bg: "#fff", svg: `<rect x="16" y="30" width="68" height="40" rx="6" fill="#e11d48"/><text x="50" y="56" text-anchor="middle" fill="#fff" font-weight="900" font-size="16">TICKET</text>` },
-        { name: "Uber Rides", desc: "Daily cab rides & airport transfers available in good discount.", color: "yellow", bg: "#fff", svg: `<text x="50" y="58" text-anchor="middle" fill="#000" font-weight="800" font-size="28">Uber</text>` }
+        { name: "Lenskart", desc: "Lenskart Membership available for 2 googles", color: "pink", bg: "#000042", svg: `<circle cx="32" cy="40" r="14" fill="none" stroke="#fff" stroke-width="5"/><circle cx="68" cy="40" r="14" fill="none" stroke="#fff" stroke-width="5"/><text x="50" y="76" text-anchor="middle" fill="#fff" font-weight="700" font-size="16">lenskart</text>` },
+        { name: "Thyrocare", desc: "Thyrocare Premium Available in good discount", color: "yellow", bg: "#fff", svg: `<text x="50" y="52" text-anchor="middle" fill="#c8102e" font-weight="800" font-size="16">Thyrocare</text>` },
+        { name: "Share Market", desc: "Available membership of swing Trading, midcap", color: "peach", bg: "#fff", svg: `<rect x="18" y="62" width="12" height="18" fill="#0f5132"/><rect x="38" y="48" width="12" height="32" fill="#198754"/><rect x="58" y="34" width="12" height="46" fill="#0f5132"/>` },
+        { name: "Gemini Ai", desc: "Gemini AI feature available in good discount", color: "mint", bg: "#f0f7ff", svg: `<path d="M50 16 L58 42 L84 50 L58 58 L50 84 L42 58 L16 50 L42 42 Z" fill="#2563eb"/>` },
+        { name: "Canva Pro", desc: "Canva Pro design subscription in good discount.", color: "yellow", bg: "#00c4cc", svg: `<text x="50" y="58" text-anchor="middle" fill="#fff" font-family="Lobster Two" font-weight="700" font-size="24">Canva</text>` },
+        { name: "NordVPN", desc: "NordVPN fast & private security plan.", color: "mint", bg: "#fff", svg: `<path d="M18 68 L36 38 L50 54 L64 34 L82 68 Z" fill="#4687ff"/>` },
+        { name: "Apple Music", desc: "Ad-free Apple Music subscription.", color: "pink", bg: "#fa243c", svg: `<path d="M40 64 V32 L70 24 V56" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/><circle cx="33" cy="66" r="8" fill="#fff"/><circle cx="63" cy="58" r="8" fill="#fff"/>` }
       ],
       usa: [
-        { name: "DoorDash", desc: "Food delivery orders available now in good discount.", color: "mint", bg: "#fff", svg: `<text x="50" y="56" text-anchor="middle" fill="#ff3008" font-weight="900" font-size="14">DOORDASH</text>` },
-        { name: "IKEA", desc: "Furniture & home essentials available now in good discount.", color: "pink", bg: "#0058a3", svg: `<ellipse cx="50" cy="50" rx="38" ry="20" fill="#ffda1a"/><text x="50" y="57" text-anchor="middle" fill="#0058a3" font-weight="900" font-size="20">IKEA</text>` },
-        { name: "Airbnb", desc: "Holiday stays & villa bookings available now in good discount.", color: "yellow", bg: "#fff", svg: `<path d="M50 22 C35 45 26 58 26 66 C26 75 34 80 42 78 C46 77 50 72 50 72 C50 72 54 77 58 78 C66 80 74 75 74 66 C74 58 65 45 50 22 Z" fill="none" stroke="#ff5a5f" stroke-width="6"/>` },
-        { name: "Event Tickets", desc: "Concert, sports & live event tickets available now in good discount.", color: "peach", bg: "#fff", svg: `<rect x="16" y="30" width="68" height="40" rx="6" fill="#026cdf"/><text x="50" y="55" text-anchor="middle" fill="#fff" font-weight="800" font-size="14">EVENTS</text>` },
-        { name: "Rental Cars", desc: "Car rentals & road trip bookings available now in good discount.", color: "mint", bg: "#fff", svg: `<rect x="20" y="46" width="60" height="22" rx="6" fill="#059669"/><circle cx="34" cy="70" r="8" fill="#111"/><circle cx="66" cy="70" r="8" fill="#111"/>` },
-        { name: "Pizza Hut", desc: "Pizza & combo orders available now in good discount.", color: "pink", bg: "#fff", svg: `<path d="M18 52 L50 24 L82 52 Z" fill="#ee3124"/><text x="50" y="72" text-anchor="middle" fill="#111" font-weight="800" font-size="14">Pizza Hut</text>` },
-        { name: "Uber Rides", desc: "Daily cab rides & airport transfers available now in good discount.", color: "yellow", bg: "#fff", svg: `<text x="50" y="58" text-anchor="middle" fill="#000" font-weight="800" font-size="28">Uber</text>` },
-        { name: "Uber Eats", desc: "Food & grocery delivery orders available now in good discount.", color: "peach", bg: "#fff", svg: `<text x="50" y="54" text-anchor="middle" font-size="18"><tspan fill="#000" font-weight="800">Uber </tspan><tspan fill="#06c167" font-weight="800">Eats</tspan></text>` },
-        { name: "Flight Ticket", desc: "Domestic & US flight tickets available now in good discount.", color: "mint", bg: "#fff", svg: `<path d="M20 56 L50 42 L80 28 L72 48 L50 56 L36 74 Z" fill="#0284c7"/>` },
-        { name: "Movie Ticket", desc: "Movie tickets available now in good discount.", color: "pink", bg: "#fff", svg: `<rect x="16" y="30" width="68" height="40" rx="6" fill="#e11d48"/><text x="50" y="56" text-anchor="middle" fill="#fff" font-weight="900" font-size="16">TICKET</text>` },
-        { name: "Dine In Payment", desc: "Restaurant dine-in bill payments available now in good discount.", color: "yellow", bg: "#fff", svg: `<text x="50" y="58" text-anchor="middle" fill="#f97316" font-weight="900" font-size="16">DINE IN</text>` },
-        { name: "Bill Payments", desc: "Utility & monthly bill payments available now in good discount.", color: "peach", bg: "#fff", svg: `<rect x="26" y="20" width="48" height="60" rx="6" fill="#16a34a"/><text x="50" y="58" text-anchor="middle" fill="#fff" font-weight="900" font-size="22">$</text>` },
-        { name: "Airport Lounge Access", desc: "USA & International airport lounge access available in good discount.", color: "mint", bg: "#0284c7", svg: `<path d="M20 56 L50 42 L80 28 L72 48 L50 56 L36 74 Z" fill="#fff"/><text x="50" y="84" text-anchor="middle" fill="#fff" font-weight="800" font-size="10">LOUNGE</text>` }
+        { name: "DoorDash", desc: "Food delivery orders in good discount.", color: "mint", bg: "#fff", svg: `<text x="50" y="56" text-anchor="middle" fill="#ff3008" font-weight="900" font-size="14">DOORDASH</text>` },
+        { name: "IKEA", desc: "Furniture & home essentials in good discount.", color: "pink", bg: "#0058a3", svg: `<ellipse cx="50" cy="50" rx="38" ry="20" fill="#ffda1a"/><text x="50" y="57" text-anchor="middle" fill="#0058a3" font-weight="900" font-size="20">IKEA</text>` },
+        { name: "Airbnb", desc: "Holiday stays & villa bookings in good discount.", color: "yellow", bg: "#fff", svg: `<path d="M50 22 C35 45 26 58 26 66 C26 75 34 80 42 78 C50 72 58 78 58 78 C66 80 74 75 74 66 Z" fill="none" stroke="#ff5a5f" stroke-width="6"/>` },
+        { name: "Uber Eats", desc: "Food & grocery delivery in good discount.", color: "peach", bg: "#fff", svg: `<text x="50" y="54" text-anchor="middle" font-size="18"><tspan fill="#000" font-weight="800">Uber </tspan><tspan fill="#06c167" font-weight="800">Eats</tspan></text>` }
       ],
       ai: [
-        { name: "Apollo.io", desc: "B2B leads & sales outreach platform available now in good discount.", color: "mint", bg: "#ebf212", svg: `<path d="M50 18 L55 42 L78 36 L60 52 L78 68 L55 62 L50 84 L45 62 L22 68 L40 52 L22 36 L45 42 Z" fill="#111"/>` },
-        { name: "Adobe Creative Cloud", desc: "Photoshop, Premiere & Adobe apps available in good discount.", color: "pink", bg: "#fff", svg: `<circle cx="50" cy="50" r="34" fill="none" stroke="#ff0055" stroke-width="10"/><text x="50" y="58" text-anchor="middle" fill="#ff0055" font-weight="900" font-size="24">Cc</text>` },
-        { name: "CapCut Pro", desc: "CapCut Pro video editor subscription available in good discount.", color: "yellow", bg: "#fff", svg: `<path d="M24 34 L76 66 M24 66 L76 34" stroke="#111" stroke-width="10" stroke-linecap="round"/>` },
-        { name: "Superhuman", desc: "AI-powered fast email workspace available now in good discount.", color: "peach", bg: "#fff", svg: `<path d="M26 70 L50 26 L74 70" fill="none" stroke="#111" stroke-width="10" stroke-linecap="round"/>` },
-        { name: "ElevenLabs Creator", desc: "AI voice & audio creator plan available now in good discount.", color: "mint", bg: "#fff", svg: `<rect x="34" y="28" width="10" height="44" fill="#111"/><rect x="56" y="28" width="10" height="44" fill="#111"/>` },
-        { name: "AgentMail Developer", desc: "Developer email API for AI agents available in good discount.", color: "pink", bg: "#111", svg: `<rect x="20" y="30" width="60" height="40" rx="4" fill="none" stroke="#fff" stroke-width="5"/><path d="M20 32 L50 56 L80 32" fill="none" stroke="#fff" stroke-width="5"/>` },
-        { name: "Twin.AI", desc: "All-in-one AI workflows workspace available now in good discount.", color: "yellow", bg: "#fff", svg: `<text x="50" y="58" text-anchor="middle" fill="#111" font-weight="900" font-size="24">Twin</text>` },
-        { name: "Render", desc: "Cloud hosting & app deployment plan available in good discount.", color: "peach", bg: "#fff", svg: `<text x="50" y="56" text-anchor="middle" fill="#111" font-weight="900" font-size="16" letter-spacing="1">RENDER</text>` },
-        { name: "Coursera Plus", desc: "Unlimited courses & certificates available in good discount.", color: "mint", bg: "#0056d2", svg: `<text x="50" y="56" text-anchor="middle" fill="#fff" font-weight="800" font-size="16">coursera</text>` },
-        { name: "Autodesk", desc: "AutoCAD & 3D design tools subscription available in good discount.", color: "pink", bg: "#fff", svg: `<text x="50" y="56" text-anchor="middle" fill="#111" font-weight="900" font-size="12">AUTODESK</text>` },
-        { name: "Microsoft Office 365", desc: "Word, Excel, PowerPoint & OneDrive available in good discount.", color: "yellow", bg: "#fff", svg: `<rect x="22" y="22" width="24" height="24" fill="#f25022"/><rect x="52" y="22" width="24" height="24" fill="#7fba00"/><rect x="22" y="52" width="24" height="24" fill="#00a4ef"/><rect x="52" y="52" width="24" height="24" fill="#ffb900"/>` },
-        { name: "Codex", desc: "AI coding agent & developer plan available now in good discount.", color: "peach", bg: "#fff", svg: `<text x="50" y="56" text-anchor="middle" fill="#111" font-weight="800" font-size="18">OpenAI</text>` },
-        { name: "Framer Pro", desc: "Framer Pro website builder plan available now in good discount.", color: "mint", bg: "#111", svg: `<path d="M32 24 H68 V44 H50 Z M32 44 H50 L68 64 H32 Z M32 64 H50 V82 Z" fill="#fff"/>` },
-        { name: "Figma Education", desc: "Figma UI/UX design plan available now in good discount.", color: "pink", bg: "#fff", svg: `<circle cx="40" cy="30" r="10" fill="#f24e1e"/><circle cx="60" cy="30" r="10" fill="#ff7262"/><circle cx="40" cy="50" r="10" fill="#a259ff"/><circle cx="60" cy="50" r="10" fill="#1abcfe"/><circle cx="40" cy="70" r="10" fill="#0acf83"/>` }
+        { name: "Adobe Creative Cloud", desc: "Photoshop, Premiere & Adobe apps.", color: "pink", bg: "#fff", svg: `<text x="50" y="58" text-anchor="middle" fill="#ff0055" font-weight="900" font-size="26">Cc</text>` },
+        { name: "CapCut Pro", desc: "CapCut Pro video editor subscription.", color: "yellow", bg: "#fff", svg: `<path d="M24 34 L76 66 M24 66 L76 34" stroke="#111" stroke-width="10" stroke-linecap="round"/>` },
+        { name: "ElevenLabs Creator", desc: "AI voice & audio creator plan.", color: "mint", bg: "#fff", svg: `<rect x="34" y="28" width="10" height="44" fill="#111"/><rect x="56" y="28" width="10" height="44" fill="#111"/>` },
+        { name: "Coursera Plus", desc: "Unlimited courses & certificates.", color: "peach", bg: "#0056d2", svg: `<text x="50" y="56" text-anchor="middle" fill="#fff" font-weight="800" font-size="16">coursera</text>` }
       ],
       gift: [
-        { name: "Decathlon GC", desc: "Decathlon sports & outdoor gift card available in good discount.", color: "mint", bg: "#fff", svg: `<rect x="10" y="36" width="80" height="28" rx="4" fill="#007dbc"/><text x="50" y="55" text-anchor="middle" fill="#fff" font-weight="900" font-size="12">DECATHLON</text>` },
-        { name: "Flipkart GC", desc: "Flipkart gift card available now in good discount.", color: "pink", bg: "#fff", svg: `<text x="50" y="56" text-anchor="middle" fill="#2874f0" font-weight="900" font-size="18">Flipkart</text>` },
-        { name: "Myntra GC", desc: "Myntra fashion gift card available now in good discount.", color: "yellow", bg: "#fff", svg: `<path d="M22 68 L36 30 L50 56 L64 30 L78 68" fill="none" stroke="#ff3f6c" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>` },
-        { name: "Lakme Salon ₹1,500 @ ₹999", desc: "₹1,500 Lakme Salon gift voucher available now at just ₹999.", color: "peach", bg: "#111", svg: `<text x="50" y="48" text-anchor="middle" fill="#fff" font-weight="800" font-size="16">LAKMĒ</text><text x="50" y="66" text-anchor="middle" fill="#fff" font-size="11" letter-spacing="1.5">SALON</text>` }
+        { name: "Decathlon GC", desc: "Decathlon sports & outdoor gift card.", color: "mint", bg: "#fff", svg: `<rect x="10" y="36" width="80" height="28" rx="4" fill="#007dbc"/><text x="50" y="55" text-anchor="middle" fill="#fff" font-weight="900" font-size="12">DECATHLON</text>` },
+        { name: "Flipkart GC", desc: "Flipkart gift card in good discount.", color: "pink", bg: "#fff", svg: `<text x="50" y="56" text-anchor="middle" fill="#2874f0" font-weight="900" font-size="18">Flipkart</text>` },
+        { name: "Myntra GC", desc: "Myntra fashion gift card in good discount.", color: "yellow", bg: "#fff", svg: `<path d="M22 68 L36 30 L50 56 L64 30 L78 68" fill="none" stroke="#ff3f6c" stroke-width="10" stroke-linecap="round"/>` }
       ],
       other: []
     };
 
-    let currentCat = "indian";
+    const allProductsList = () => [...products.indian, ...products.usa, ...products.ai, ...products.gift];
+
+    function makeCardEl(p) {
+      const div = document.createElement("div");
+      div.className = `card ${p.color}`;
+      div.onclick = () => openProductPage(p);
+      div.innerHTML = `
+        <div class="logo-box" style="background:${p.bg};"><svg viewBox="0 0 100 100">${p.svg}</svg></div>
+        <h3>${p.name}</h3>
+        <p>${p.desc}</p>
+      `;
+      return div;
+    }
 
     function renderGrid(items) {
       const grid = document.getElementById("brandGrid");
       grid.innerHTML = "";
       if (!items.length) {
-        grid.innerHTML = `<div class="empty-msg">No products were found matching your selection.<br><br><a class="wa-btn" href="${WA_BASE}Hi%20Prince,%20I%20am%20looking%20for%20a%20custom%20deal" target="_blank">Message on WhatsApp for Custom Deals</a></div>`;
+        grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:50px;color:#64748b;">No products found. Message us on WhatsApp for custom deals!</div>`;
         return;
       }
-      const userName = localStorage.getItem("px_user_name") || "";
-      items.forEach(p => {
-        const a = document.createElement("a");
-        a.className = `card ${p.color}`;
-        const msg = userName
-          ? `Hi Prince, I am ${userName}. I am interested in ${p.name} deal.`
-          : `Hi Prince, I am interested in ${p.name} deal.`;
-        a.href = `${WA_BASE}${encodeURIComponent(msg)}`;
-        a.target = "_blank";
-
-        // Track every product click in CRM before opening WhatsApp
-        a.addEventListener("click", function () {
-          sendToCRM({
-            name: localStorage.getItem("px_user_name") || "Visitor",
-            phone: localStorage.getItem("px_user_phone") || "-",
-            email: localStorage.getItem("px_user_email") || "-",
-            city: localStorage.getItem("px_user_city") || "-",
-            state: localStorage.getItem("px_user_state") || "-",
-            product: p.name,
-            status: "Product"
-          });
-        });
-
-        a.innerHTML = `
-          <div class="logo-box" style="background:${p.bg};">
-            <svg viewBox="0 0 100 100">${p.svg}</svg>
-          </div>
-          <h3>${p.name}</h3>
-          <p>${p.desc}</p>
-        `;
-        grid.appendChild(a);
-      });
+      items.forEach(p => grid.appendChild(makeCardEl(p)));
     }
 
-    function showPage(cat, btn) {
+    function showCatalog(cat, btn) {
       currentCat = cat;
+      document.getElementById("productDetailView").style.display = "none";
+      document.getElementById("catalogView").style.display = "block";
       document.querySelectorAll(".nav-pills .pill").forEach(b => b.classList.remove("active"));
-      if (btn) btn.classList.add("active");
+      const targetBtn = btn || document.querySelector(`.pill.${cat}`);
+      if (targetBtn) targetBtn.classList.add("active");
       document.getElementById("heroTitle").textContent = pageHeaders[cat].title;
       document.getElementById("heroSubtitle").textContent = pageHeaders[cat].sub;
       document.getElementById("searchInput").value = "";
-      document.getElementById("featuresSection").style.display = (cat === "indian") ? "block" : "none";
       renderGrid(products[cat]);
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
-    function filterCards() {
-      const q = document.getElementById("searchInput").value.toLowerCase().trim();
-      if (!q) {
-        renderGrid(products[currentCat]);
-        return;
+    function openProductPage(p) {
+      // Log product view in CRM
+      sendToCRM({
+        name: localStorage.getItem("px_user_name") || "Customer",
+        phone: localStorage.getItem("px_user_phone") || "-",
+        email: localStorage.getItem("px_user_email") || "-",
+        city: localStorage.getItem("px_user_city") || "-",
+        state: localStorage.getItem("px_user_state") || "-",
+        product: p.name,
+        status: "Product"
+      });
+
+      document.getElementById("catalogView").style.display = "none";
+      document.getElementById("productDetailView").style.display = "block";
+      const logoEl = document.getElementById("pdLogo");
+      logoEl.style.background = p.bg;
+      logoEl.innerHTML = `<svg viewBox="0 0 100 100">${p.svg}</svg>`;
+      document.getElementById("pdName").textContent = p.name;
+      document.getElementById("pdDesc").textContent = p.desc;
+
+      // Match plans added in CRM
+      const plans = crmPlans.filter(pl => pl.product.toLowerCase() === p.name.toLowerCase());
+      const planWrap = document.getElementById("pdPlans");
+      planWrap.innerHTML = "";
+
+      if (plans.length) {
+        plans.forEach((pl, idx) => {
+          const btn = document.createElement("button");
+          btn.className = "plan-pill" + (idx === 0 ? " selected" : "") + (pl.stock === "Out of Stock" ? " oos" : "");
+          btn.textContent = pl.plan + (pl.stock === "Out of Stock" ? " (Out of Stock)" : "");
+          btn.onclick = () => selectPlan(p, pl, btn);
+          planWrap.appendChild(btn);
+        });
+        selectPlan(p, plans[0], planWrap.firstChild);
+      } else {
+        planWrap.innerHTML = `<span style="color:#64748b;font-size:13.5px;">Standard Plan — Price on WhatsApp / Telegram</span>`;
+        document.getElementById("pdPrice").textContent = "Ask for Best Price";
+        setStockAndCTAs(p, "Standard Plan", "Ask Price", "In Stock");
       }
-      const all = [...products.indian, ...products.usa, ...products.ai, ...products.gift];
-      const matched = all.filter(p => p.name.toLowerCase().includes(q) || p.desc.toLowerCase().includes(q));
-      renderGrid(matched);
+
+      // Render 5 Suggested "More Deals"
+      const others = allProductsList().filter(x => x.name !== p.name).sort(() => 0.5 - Math.random()).slice(0, 5);
+      const md = document.getElementById("moreDealsGrid");
+      md.innerHTML = "";
+      others.forEach(o => md.appendChild(makeCardEl(o)));
+
+      window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
-    // ==================== INSTANT ENTRY GATE LOGIC ====================
+    function selectPlan(p, pl, btn) {
+      document.querySelectorAll(".plan-pill").forEach(b => b.classList.remove("selected"));
+      btn.classList.add("selected");
+      document.getElementById("pdPrice").textContent = "₹" + pl.price;
+      setStockAndCTAs(p, pl.plan, "₹" + pl.price, pl.stock);
+    }
+
+    function setStockAndCTAs(p, planName, priceText, stockStatus) {
+      const stEl = document.getElementById("pdStock");
+      const wa = document.getElementById("pdWaBtn");
+      const tg = document.getElementById("pdTgBtn");
+      const userName = localStorage.getItem("px_user_name") || "";
+      const msg = `Hi Prince, I am ${userName}. I want to buy ${p.name} — Plan: ${planName} (${priceText}).`;
+
+      if (stockStatus === "Out of Stock") {
+        stEl.textContent = "Out of Stock";
+        stEl.className = "stock-tag stock-out";
+        wa.classList.add("cta-disabled");
+        tg.classList.add("cta-disabled");
+      } else {
+        stEl.textContent = "In Stock";
+        stEl.className = "stock-tag stock-in";
+        wa.classList.remove("cta-disabled");
+        tg.classList.remove("cta-disabled");
+      }
+      wa.href = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`;
+      tg.href = `https://t.me/${TELEGRAM_USERNAME}?text=${encodeURIComponent(msg)}`;
+    }
+
+    function filterCards() {
+      const q = document.getElementById("searchInput").value.toLowerCase().trim();
+      if (!q) return renderGrid(products[currentCat]);
+      renderGrid(allProductsList().filter(p => p.name.toLowerCase().includes(q) || p.desc.toLowerCase().includes(q)));
+    }
+
+    // Entry Gate Logic
     (function () {
       const overlay = document.getElementById("px-overlay");
-
       if (localStorage.getItem("px_lead_submitted") === "1") {
         overlay.style.display = "none";
         document.body.classList.remove("locked");
       }
-
       renderGrid(products.indian);
 
       document.getElementById("px-lead-form").onsubmit = async function (e) {
@@ -752,18 +483,13 @@
         localStorage.setItem("px_user_state", stateVal);
 
         await sendToCRM({
-          name: nameVal,
-          phone: phoneVal,
-          email: emailVal,
-          city: cityVal,
-          state: stateVal,
-          product: "Website Entry (Popup Gate)",
-          status: "New"
+          name: nameVal, phone: phoneVal, email: emailVal,
+          city: cityVal, state: stateVal,
+          product: "Website Entry (Popup Gate)", status: "New"
         });
 
         overlay.style.display = "none";
         document.body.classList.remove("locked");
-        renderGrid(products[currentCat]);
       };
     })();
   </script>
