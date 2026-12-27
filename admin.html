@@ -1,93 +1,224 @@
+admin.html
+100%
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PRINCEXTORE — CRM Dashboard</title>
+  <title>PRINCEXTORE — Admin Dashboard 2.0</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <style>
     :root {
-      --bg: #f1f5f9;
+      --bg: #f4f6fa;
+      --sidebar: #ffffff;
       --card: #ffffff;
+      --card-sub: #f8fafc;
       --primary: #0f2547;
-      --accent: #1d63dc;
-      --text: #1e293b;
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+      --text: #0f172a;
       --muted: #64748b;
-      --border: #e2e8f0;
+      --border: #e5e9f2;
+      --shadow: 0 2px 12px rgba(15, 23, 42, 0.04);
+      --green: #16a34a;
+      --amber: #d97706;
+      --purple: #7c3aed;
+      --pink: #db2777;
+      --red: #dc2626;
     }
-    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Plus Jakarta Sans', sans-serif; }
-    body { background: var(--bg); color: var(--text); min-height: 100vh; }
 
+    body.dark {
+      --bg: #0b1120;
+      --sidebar: #111827;
+      --card: #151e31;
+      --card-sub: #1e293b;
+      --primary: #60a5fa;
+      --accent: #3b82f6;
+      --accent-soft: rgba(59, 130, 246, 0.14);
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --border: #243047;
+      --shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Plus Jakarta Sans', sans-serif; }
+    body { background: var(--bg); color: var(--text); min-height: 100vh; display: flex; transition: background 0.25s, color 0.25s; }
+
+    /* ==================== PASSWORD LOCK ==================== */
     #lockScreen {
-      position: fixed; inset: 0; background: #0f2547; display: flex;
-      align-items: center; justify-content: center; z-index: 9999; padding: 16px;
+      position: fixed; inset: 0; background: radial-gradient(circle at top right, #1e3a8a, #0f172a 65%);
+      display: flex; align-items: center; justify-content: center; z-index: 9999; padding: 16px;
     }
     .lock-card {
-      background: #fff; color: #0f2547; width: 100%; max-width: 380px;
-      padding: 32px; border-radius: 16px; text-align: center; box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+      background: #fff; color: #0f172a; width: 100%; max-width: 390px;
+      padding: 34px 30px; border-radius: 20px; text-align: center; box-shadow: 0 25px 60px rgba(0,0,0,0.4);
     }
-    .lock-card h2 { font-family: 'DM Serif Display', serif; font-size: 28px; margin-bottom: 6px; }
+    .lock-logo {
+      width: 52px; height: 52px; border-radius: 14px; background: #0f2547; color: #fff;
+      display: inline-flex; align-items: center; justify-content: center; font-weight: 800; font-size: 22px; margin-bottom: 12px;
+    }
+    .lock-card h2 { font-family: 'DM Serif Display', serif; font-size: 28px; color: #0f2547; margin-bottom: 4px; }
     .lock-card p { font-size: 13.5px; color: #64748b; margin-bottom: 20px; }
     .lock-card input {
       width: 100%; padding: 12px 14px; border: 1.5px solid #cbd5e1;
       border-radius: 10px; font-size: 15px; margin-bottom: 12px; outline: none;
     }
+    .lock-card input:focus { border-color: #2563eb; }
     .lock-card button {
       width: 100%; padding: 12px; background: #0f2547; color: #fff; border: none;
       border-radius: 10px; font-weight: 700; font-size: 15px; cursor: pointer;
     }
+    .lock-card button:hover { background: #1e3a8a; }
 
-    header {
-      background: var(--card); border-bottom: 1px solid var(--border);
-      padding: 14px 28px; display: flex; align-items: center; justify-content: space-between;
-      position: sticky; top: 0; z-index: 50; flex-wrap: wrap; gap: 12px;
+    /* ==================== SIDEBAR ==================== */
+    .sidebar {
+      width: 245px; background: var(--sidebar); border-right: 1px solid var(--border);
+      display: flex; flex-direction: column; position: fixed; top: 0; left: 0; bottom: 0; z-index: 60;
+      transition: transform 0.25s ease, background 0.25s;
     }
-    .brand { font-family: 'DM Serif Display', serif; font-size: 24px; color: var(--primary); }
-    .header-actions { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+    .sb-brand {
+      padding: 20px 20px 16px; display: flex; align-items: center; gap: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    .sb-icon {
+      width: 34px; height: 34px; border-radius: 10px; background: linear-gradient(135deg, #2563eb, #0f2547);
+      color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 16px;
+    }
+    .sb-brand span { font-family: 'DM Serif Display', serif; font-size: 20px; color: var(--text); letter-spacing: 0.3px; }
+    .sb-section { padding: 14px 16px 6px; font-size: 10.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.8px; color: var(--muted); }
+    .sb-nav { padding: 0 10px; display: flex; flex-direction: column; gap: 3px; flex: 1; overflow-y: auto; }
+    .nav-item {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 10px 12px; border-radius: 10px; border: none; background: transparent;
+      color: var(--muted); font-size: 13.5px; font-weight: 600; cursor: pointer; text-align: left; width: 100%;
+      transition: all 0.15s;
+    }
+    .nav-item:hover { background: var(--card-sub); color: var(--text); }
+    .nav-item.active { background: var(--accent-soft); color: var(--accent); font-weight: 700; }
+    .nav-left { display: flex; align-items: center; gap: 10px; }
+    .nav-badge {
+      font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 20px;
+      background: var(--card-sub); color: var(--muted);
+    }
+    .nav-item.active .nav-badge { background: var(--accent); color: #fff; }
+    .sb-footer {
+      padding: 14px 16px; border-top: 1px solid var(--border); display: flex; align-items: center; gap: 10px;
+    }
+    .avatar {
+      width: 34px; height: 34px; border-radius: 50%; background: linear-gradient(135deg, #2563eb, #7c3aed);
+      color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 13px;
+    }
+    .sb-user { font-size: 12.5px; line-height: 1.3; }
+    .sb-user strong { display: block; color: var(--text); }
+    .sb-user span { color: var(--muted); font-size: 11px; }
+
+    /* ==================== MAIN CONTENT ==================== */
+    .main { margin-left: 245px; flex: 1; min-width: 0; display: flex; flex-direction: column; }
+    .topbar {
+      background: var(--card); border-bottom: 1px solid var(--border); padding: 14px 26px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      position: sticky; top: 0; z-index: 40; flex-wrap: wrap;
+    }
+    .tb-left { display: flex; align-items: center; gap: 12px; }
+    .mobile-menu-btn {
+      display: none; background: var(--card-sub); border: 1px solid var(--border);
+      color: var(--text); padding: 7px 10px; border-radius: 8px; cursor: pointer; font-size: 16px;
+    }
+    .tb-title h1 { font-size: 19px; font-weight: 800; color: var(--text); }
+    .tb-title p { font-size: 12px; color: var(--muted); }
+    .tb-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
     .btn {
-      padding: 8px 14px; border-radius: 8px; border: 1px solid var(--border);
-      background: var(--card); color: var(--text); font-size: 13px; font-weight: 700; cursor: pointer;
+      padding: 8px 14px; border-radius: 9px; border: 1px solid var(--border);
+      background: var(--card); color: var(--text); font-size: 12.5px; font-weight: 700;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 6px; transition: all 0.15s;
     }
-    .btn-primary { background: #0f2547; color: #fff; border-color: #0f2547; }
-    .btn-danger { background: #fee2e2; color: #b91c1c; border-color: #fecaca; }
+    .btn:hover { background: var(--card-sub); }
+    .btn-primary { background: #2563eb; color: #fff; border-color: #2563eb; }
+    .btn-primary:hover { background: #1d4ed8; }
+    .btn-danger { background: rgba(220,38,38,0.12); color: #dc2626; border-color: rgba(220,38,38,0.25); }
+    select.tb-select {
+      padding: 8px 11px; border-radius: 9px; border: 1px solid var(--border);
+      background: var(--card); color: var(--text); font-size: 12.5px; font-weight: 600; outline: none; cursor: pointer;
+    }
 
-    .tabs-bar {
-      max-width: 1320px; margin: 18px auto 0; padding: 0 24px;
-      display: flex; gap: 8px; flex-wrap: wrap;
-    }
-    .tab-btn {
-      padding: 9px 16px; border-radius: 10px; border: 1px solid var(--border);
-      background: var(--card); color: var(--text); font-size: 13px; font-weight: 700; cursor: pointer;
-    }
-    .tab-btn.active { background: #0f2547; color: #fff; border-color: #0f2547; }
-    .tab-btn .cnt {
-      display: inline-block; margin-left: 6px; padding: 1px 7px; border-radius: 20px;
-      background: rgba(0,0,0,0.08); font-size: 11px;
-    }
-    .tab-btn.active .cnt { background: rgba(255,255,255,0.22); }
+    .content { padding: 22px 26px 50px; max-width: 1400px; width: 100%; margin: 0 auto; }
 
-    .container { max-width: 1320px; margin: 16px auto 60px; padding: 0 24px; }
-    .table-card {
-      background: var(--card); border: 1px solid var(--border); border-radius: 14px; overflow: hidden;
+    /* ==================== KPI CARDS ==================== */
+    .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 18px; }
+    @media (max-width: 1100px) { .kpi-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 560px) { .kpi-grid { grid-template-columns: 1fr; } }
+    .kpi-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+      padding: 18px 20px; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 6px;
+    }
+    .kpi-top { display: flex; justify-content: space-between; align-items: center; }
+    .kpi-label { font-size: 12.5px; font-weight: 600; color: var(--muted); }
+    .kpi-pill { font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 20px; }
+    .pill-blue { background: rgba(37,99,235,0.12); color: #2563eb; }
+    .pill-green { background: rgba(22,163,74,0.12); color: #16a34a; }
+    .pill-amber { background: rgba(217,119,6,0.12); color: #d97706; }
+    .pill-purple { background: rgba(124,58,237,0.12); color: #7c3aed; }
+    .kpi-val { font-size: 28px; font-weight: 800; color: var(--text); letter-spacing: -0.5px; }
+    .kpi-spark { height: 34px; width: 100%; margin-top: 2px; }
+
+    /* ==================== DASHBOARD 2.0 CHARTS ==================== */
+    .charts-row { display: grid; grid-template-columns: 1.55fr 1fr; gap: 16px; margin-bottom: 18px; }
+    .charts-row-2 { display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: 16px; margin-bottom: 18px; }
+    @media (max-width: 1050px) { .charts-row, .charts-row-2 { grid-template-columns: 1fr; } }
+    .panel {
+      background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+      padding: 18px 20px; box-shadow: var(--shadow);
+    }
+    .panel-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+    .panel-head h3 { font-size: 14.5px; font-weight: 700; color: var(--text); }
+    .panel-head span { font-size: 11.5px; color: var(--muted); font-weight: 600; }
+    .chart-box { position: relative; height: 225px; }
+
+    /* Funnel Bars (Starloom style) */
+    .funnel-list { display: flex; flex-direction: column; gap: 11px; margin-top: 6px; }
+    .funnel-row { display: flex; align-items: center; gap: 10px; font-size: 12.5px; }
+    .funnel-name { width: 88px; font-weight: 700; color: var(--text); }
+    .funnel-track { flex: 1; height: 24px; background: var(--card-sub); border-radius: 7px; overflow: hidden; }
+    .funnel-fill {
+      height: 100%; border-radius: 7px; display: flex; align-items: center; justify-content: flex-end;
+      padding-right: 8px; color: #fff; font-size: 11px; font-weight: 700; transition: width 0.5s ease;
+    }
+    .funnel-num { width: 42px; text-align: right; font-weight: 700; color: var(--muted); font-size: 12px; }
+
+    /* Top Cities List */
+    .city-list { display: flex; flex-direction: column; gap: 10px; }
+    .city-row { display: flex; align-items: center; justify-content: space-between; font-size: 13px; padding: 6px 0; border-bottom: 1px dashed var(--border); }
+    .city-row:last-child { border-bottom: none; }
+    .city-bar-wrap { display: flex; align-items: center; gap: 8px; }
+    .city-bar { width: 70px; height: 7px; background: var(--card-sub); border-radius: 10px; overflow: hidden; }
+    .city-bar-fill { height: 100%; background: #2563eb; border-radius: 10px; }
+
+    /* ==================== TABLE ==================== */
+    .table-panel {
+      background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+      overflow: hidden; box-shadow: var(--shadow);
     }
     .table-toolbar {
-      padding: 16px 20px; border-bottom: 1px solid var(--border);
-      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+      padding: 15px 20px; border-bottom: 1px solid var(--border);
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
     }
-    .table-toolbar input {
-      padding: 8px 12px; border: 1px solid var(--border); border-radius: 8px;
-      background: var(--bg); color: var(--text); font-size: 13px; outline: none;
+    .search-input {
+      padding: 8px 13px; border: 1px solid var(--border); border-radius: 9px;
+      background: var(--card-sub); color: var(--text); font-size: 13px; outline: none; min-width: 240px;
     }
+    .search-input:focus { border-color: var(--accent); }
     .table-scroll { overflow-x: auto; }
-    table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
     th, td { padding: 12px 14px; text-align: left; border-bottom: 1px solid var(--border); white-space: nowrap; }
-    th { font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.4px; color: var(--muted); font-weight: 700; background: var(--bg); }
+    th { font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; color: var(--muted); font-weight: 700; background: var(--card-sub); }
+    tr:hover td { background: var(--card-sub); }
 
     select.status-select {
-      padding: 5px 8px; border-radius: 6px; font-size: 12px; font-weight: 700;
-      border: 1px solid var(--border); cursor: pointer; outline: none;
+      padding: 5px 8px; border-radius: 7px; font-size: 11.5px; font-weight: 700;
+      border: 1px solid transparent; cursor: pointer; outline: none;
     }
     .st-new { background: #dbeafe; color: #1d4ed8; }
     .st-contected { background: #fef3c7; color: #b45309; }
@@ -95,142 +226,285 @@
     .st-onworking { background: #f3e8ff; color: #7e22ce; }
     .st-product { background: #fce7f3; color: #be185d; }
 
-    .action-btn {
-      display: inline-flex; align-items: center; gap: 4px; padding: 5px 9px;
-      border-radius: 6px; text-decoration: none; font-size: 12px; font-weight: 700;
-      border: none; cursor: pointer; margin-right: 4px;
+    .act-btn {
+      display: inline-flex; align-items: center; gap: 3px; padding: 5px 9px; border-radius: 6px;
+      text-decoration: none; font-size: 11.5px; font-weight: 700; border: none; cursor: pointer; margin-right: 4px;
     }
-    .wa { background: #dcfce7; color: #15803d; }
-    .edit { background: #e0e7ff; color: #3730a3; }
-    .call { background: #dbeafe; color: #1d4ed8; }
+    .act-edit { background: rgba(79,70,229,0.12); color: #4f46e5; }
+    .act-wa { background: rgba(22,163,74,0.12); color: #15803d; }
+    .act-call { background: rgba(37,99,235,0.12); color: #1d4ed8; }
     .empty { text-align: center; padding: 40px; color: var(--muted); }
 
+    /* Product Manager Form */
     .pm-form {
       display: grid; grid-template-columns: 1.2fr 1fr 0.8fr 0.9fr auto; gap: 10px;
-      padding: 18px 20px; background: #f8fafc; border-bottom: 1px solid var(--border);
+      padding: 18px 20px; background: var(--card-sub); border-bottom: 1px solid var(--border);
     }
     .pm-form .pm-desc-row { grid-column: 1 / -1; }
     @media (max-width: 850px) { .pm-form { grid-template-columns: 1fr 1fr; } }
     .pm-form input, .pm-form select, .pm-form textarea {
-      width: 100%; padding: 10px 12px; border: 1.5px solid #cbd5e1; border-radius: 8px; font-size: 13.5px; outline: none;
+      width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: 8px;
+      background: var(--card); color: var(--text); font-size: 13px; outline: none;
     }
-    .badge-in { background: #dcfce7; color: #15803d; padding: 4px 10px; border-radius: 20px; font-size: 12px; font-weight: 700; }
-    .badge-out { background: #fee2e2; color: #b91c1c; padding: 4px 10px; border-radius: 20px; font-size: 12px; font-weight: 700; }
+    .badge-in { background: rgba(22,163,74,0.14); color: #16a34a; padding: 4px 10px; border-radius: 20px; font-size: 11.5px; font-weight: 700; }
+    .badge-out { background: rgba(220,38,38,0.14); color: #dc2626; padding: 4px 10px; border-radius: 20px; font-size: 11.5px; font-weight: 700; }
 
+    /* Modal */
     .modal-overlay {
-      position: fixed; inset: 0; background: rgba(15,37,71,0.6); display: none;
-      align-items: center; justify-content: center; z-index: 9999; padding: 16px;
+      position: fixed; inset: 0; background: rgba(15,23,42,0.65); display: none;
+      align-items: center; justify-content: center; z-index: 9999; padding: 16px; backdrop-filter: blur(4px);
     }
     .modal-box {
-      background: #fff; width: 100%; max-width: 420px; border-radius: 16px;
-      padding: 24px; box-shadow: 0 20px 50px rgba(0,0,0,0.25);
+      background: var(--card); color: var(--text); width: 100%; max-width: 420px;
+      border-radius: 16px; padding: 24px; border: 1px solid var(--border); box-shadow: 0 24px 60px rgba(0,0,0,0.35);
     }
-    .modal-box h3 { color: #0f2547; margin-bottom: 14px; font-size: 18px; }
-    .modal-box label { display: block; font-size: 12px; font-weight: 700; color: var(--muted); margin-bottom: 4px; }
+    .modal-box h3 { margin-bottom: 14px; font-size: 18px; }
+    .modal-box label { display: block; font-size: 11.5px; font-weight: 700; color: var(--muted); margin-bottom: 4px; }
     .modal-box input {
-      width: 100%; padding: 10px 12px; border: 1.5px solid #cbd5e1; border-radius: 8px;
-      font-size: 14px; margin-bottom: 12px; outline: none;
+      width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: 8px;
+      background: var(--card-sub); color: var(--text); font-size: 14px; margin-bottom: 12px; outline: none;
     }
     .modal-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 6px; }
+
+    @media (max-width: 900px) {
+      .sidebar { transform: translateX(-100%); }
+      .sidebar.open { transform: translateX(0); box-shadow: 10px 0 40px rgba(0,0,0,0.3); }
+      .main { margin-left: 0; }
+      .mobile-menu-btn { display: inline-flex; }
+      .content { padding: 16px 14px 40px; }
+    }
   </style>
 </head>
 <body>
 
+  <!-- PASSWORD LOCK SCREEN -->
   <div id="lockScreen">
     <div class="lock-card">
+      <div class="lock-logo">P</div>
       <h2>PRINCEXTORE</h2>
-      <p>CRM Admin Dashboard — Login karein</p>
+      <p>Admin Dashboard 2.0 — Secure Login</p>
       <input type="password" id="adminPass" placeholder="Enter Admin Password" onkeypress="if(event.key==='Enter') unlock()" />
       <button onclick="unlock()">Open Dashboard →</button>
-      <p id="errMsg" style="color:#e11d48;margin-top:10px;display:none;font-size:13px;">Galat password! Dobara try karein.</p>
+      <p id="errMsg" style="color:#dc2626;margin-top:10px;display:none;font-size:13px;">Galat password! Dobara try karein.</p>
     </div>
   </div>
 
-  <header>
-    <div class="brand">PRINCEXTORE CRM</div>
-    <div class="header-actions">
-      <button class="btn" onclick="refreshAll()">🔄 Refresh</button>
-      <button class="btn btn-primary" onclick="exportCSV()">⬇ Export CSV</button>
-    </div>
-  </header>
-
-  <div class="tabs-bar">
-    <button class="tab-btn active" onclick="switchTab('ALL', this)">All Leads <span class="cnt" id="cntALL">0</span></button>
-    <button class="tab-btn" onclick="switchTab('New', this)">1. New <span class="cnt" id="cntNew">0</span></button>
-    <button class="tab-btn" onclick="switchTab('Contected', this)">2. Contected <span class="cnt" id="cntContected">0</span></button>
-    <button class="tab-btn" onclick="switchTab('Closed', this)">3. Closed <span class="cnt" id="cntClosed">0</span></button>
-    <button class="tab-btn" onclick="switchTab('On Working', this)">4. On Working <span class="cnt" id="cntWorking">0</span></button>
-    <button class="tab-btn" onclick="switchTab('Product', this)">5. Product <span class="cnt" id="cntProduct">0</span></button>
-    <button class="tab-btn" style="margin-left:auto;border-color:#1d63dc;color:#1d63dc;" onclick="switchTab('MANAGE_PRODUCTS', this)">⚙️ Manage Products</button>
-  </div>
-
-  <div class="container">
-    <div class="table-card" id="leadsSection">
-      <div class="table-toolbar">
-        <h3 id="leadsHeading">All Leads</h3>
-        <input type="text" id="searchBox" placeholder="Search name, phone, city, product..." onkeyup="renderLeads()" style="min-width:260px;" />
-      </div>
-      <div class="table-scroll">
-        <table>
-          <thead>
-            <tr>
-              <th>Date / Time</th>
-              <th>Name</th>
-              <th>Phone</th>
-              <th>Email</th>
-              <th>City</th>
-              <th>State</th>
-              <th>Product</th>
-              <th>Status</th>
-              <th>Actions</th>
-            </tr>
-          </thead>
-          <tbody id="leadsBody">
-            <tr><td colspan="9" class="empty">Loading leads...</td></tr>
-          </tbody>
-        </table>
-      </div>
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sb-brand">
+      <div class="sb-icon">P</div>
+      <span>PRINCEXTORE</span>
     </div>
 
-    <div class="table-card" id="productsSection" style="display:none;">
-      <div class="table-toolbar">
-        <h3>Manage Product Plans &amp; Stock</h3>
-        <span style="font-size:12.5px;color:var(--muted);">Description optional hai — zaroori nahi har product ki daali jaye.</span>
+    <div class="sb-section">Analytics</div>
+    <div class="sb-nav">
+      <button class="nav-item active" onclick="switchView('OVERVIEW', this)">
+        <span class="nav-left">📊 Overview</span>
+      </button>
+
+      <div class="sb-section" style="padding-left:6px;">CRM Leads</div>
+      <button class="nav-item" onclick="switchView('ALL', this)">
+        <span class="nav-left">👥 All Leads</span>
+        <span class="nav-badge" id="sbALL">0</span>
+      </button>
+      <button class="nav-item" onclick="switchView('New', this)">
+        <span class="nav-left">🔵 1. New</span>
+        <span class="nav-badge" id="sbNew">0</span>
+      </button>
+      <button class="nav-item" onclick="switchView('Contected', this)">
+        <span class="nav-left">🟡 2. Contected</span>
+        <span class="nav-badge" id="sbContected">0</span>
+      </button>
+      <button class="nav-item" onclick="switchView('Closed', this)">
+        <span class="nav-left">🟢 3. Closed</span>
+        <span class="nav-badge" id="sbClosed">0</span>
+      </button>
+      <button class="nav-item" onclick="switchView('On Working', this)">
+        <span class="nav-left">🟣 4. On Working</span>
+        <span class="nav-badge" id="sbWorking">0</span>
+      </button>
+      <button class="nav-item" onclick="switchView('Product', this)">
+        <span class="nav-left">🩷 5. Product</span>
+        <span class="nav-badge" id="sbProduct">0</span>
+      </button>
+
+      <div class="sb-section" style="padding-left:6px;">Store</div>
+      <button class="nav-item" onclick="switchView('MANAGE_PRODUCTS', this)">
+        <span class="nav-left">📦 Manage Products</span>
+        <span class="nav-badge" id="sbPlans">0</span>
+      </button>
+    </div>
+
+    <div class="sb-footer">
+      <div class="avatar">PR</div>
+      <div class="sb-user">
+        <strong>Prince</strong>
+        <span>Admin • Live CRM</span>
       </div>
-      <form class="pm-form" id="planForm" onsubmit="savePlan(event)">
-        <input type="hidden" id="pmRow" value="" />
-        <input type="text" id="pmProduct" placeholder="Product Name (e.g. Amazon Prime)" required />
-        <input type="text" id="pmPlan" placeholder="Plan (e.g. 6 Months)" required />
-        <input type="number" id="pmPrice" placeholder="Price ₹" required />
-        <select id="pmStock">
-          <option value="In Stock">In Stock</option>
-          <option value="Out of Stock">Out of Stock</option>
-        </select>
-        <button type="submit" class="btn btn-primary" id="pmSaveBtn">+ Save Plan</button>
-        <div class="pm-desc-row">
-          <textarea id="pmDesc" rows="2" placeholder="Optional Description (e.g. Private account, 4K Ultra HD, full warranty...)"></textarea>
+    </div>
+  </aside>
+
+  <!-- MAIN AREA -->
+  <div class="main">
+    <header class="topbar">
+      <div class="tb-left">
+        <button class="mobile-menu-btn" onclick="document.getElementById('sidebar').classList.toggle('open')">☰</button>
+        <div class="tb-title">
+          <h1 id="pageTitle">Overview</h1>
+          <p id="pageSub">Real-time leads, conversion funnel &amp; product performance</p>
         </div>
-      </form>
-      <div class="table-scroll">
-        <table>
-          <thead>
-            <tr>
-              <th>Product</th>
-              <th>Plan</th>
-              <th>Price (₹)</th>
-              <th>Stock</th>
-              <th>Description</th>
-              <th>Actions</th>
-            </tr>
-          </thead>
-          <tbody id="productsBody">
-            <tr><td colspan="6" class="empty">Loading product plans...</td></tr>
-          </tbody>
-        </table>
+      </div>
+      <div class="tb-actions">
+        <select class="tb-select" id="dateFilter" onchange="onDateFilterChange()">
+          <option value="ALL">All Time</option>
+          <option value="TODAY">Today</option>
+          <option value="7D">Last 7 Days</option>
+          <option value="30D">Last 30 Days</option>
+        </select>
+        <button class="btn" onclick="toggleTheme()" id="themeBtn">🌙 Dark</button>
+        <button class="btn" onclick="refreshAll()">🔄 Refresh</button>
+        <button class="btn btn-primary" onclick="exportCSV()">⬇ Export</button>
+      </div>
+    </header>
+
+    <div class="content">
+      <!-- OVERVIEW ANALYTICS VIEW -->
+      <div id="overviewView">
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-top"><span class="kpi-label">Total Leads</span><span class="kpi-pill pill-blue">Live</span></div>
+            <div class="kpi-val" id="kpiTotal">0</div>
+            <canvas class="kpi-spark" id="sparkTotal"></canvas>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-top"><span class="kpi-label">Today's Leads</span><span class="kpi-pill pill-amber">24h</span></div>
+            <div class="kpi-val" id="kpiToday">0</div>
+            <canvas class="kpi-spark" id="sparkToday"></canvas>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-top"><span class="kpi-label">Closed / Won</span><span class="kpi-pill pill-green" id="kpiConvRate">0%</span></div>
+            <div class="kpi-val" id="kpiClosed">0</div>
+            <canvas class="kpi-spark" id="sparkClosed"></canvas>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-top"><span class="kpi-label">Product Inquiries</span><span class="kpi-pill pill-purple">Hot</span></div>
+            <div class="kpi-val" id="kpiProduct">0</div>
+            <canvas class="kpi-spark" id="sparkProd"></canvas>
+          </div>
+        </div>
+
+        <div class="charts-row">
+          <div class="panel">
+            <div class="panel-head">
+              <h3>Daily Leads Trend</h3>
+              <span>Last 14 Days</span>
+            </div>
+            <div class="chart-box"><canvas id="dailyChart"></canvas></div>
+          </div>
+          <div class="panel">
+            <div class="panel-head">
+              <h3>CRM Pipeline Funnel</h3>
+              <span>Status Breakdown</span>
+            </div>
+            <div class="funnel-list" id="funnelContainer"></div>
+          </div>
+        </div>
+
+        <div class="charts-row-2">
+          <div class="panel">
+            <div class="panel-head">
+              <h3>Top Products Interested</h3>
+              <span>By Inquiries</span>
+            </div>
+            <div class="chart-box"><canvas id="topProdChart"></canvas></div>
+          </div>
+          <div class="panel">
+            <div class="panel-head">
+              <h3>Status Share</h3>
+              <span>Doughnut View</span>
+            </div>
+            <div class="chart-box"><canvas id="statusDonut"></canvas></div>
+          </div>
+          <div class="panel">
+            <div class="panel-head">
+              <h3>Top Cities</h3>
+              <span>Lead Locations</span>
+            </div>
+            <div class="city-list" id="topCities"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- LEADS TABLE VIEW -->
+      <div class="table-panel" id="leadsView" style="display:none;">
+        <div class="table-toolbar">
+          <h3 id="tableHeading">All Leads</h3>
+          <input type="text" class="search-input" id="searchBox" placeholder="Search name, phone, city, product..." onkeyup="renderLeads()" />
+        </div>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Date / Time</th>
+                <th>Customer</th>
+                <th>Phone</th>
+                <th>Email</th>
+                <th>City</th>
+                <th>State</th>
+                <th>Product</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="leadsBody">
+              <tr><td colspan="9" class="empty">Loading live leads...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- MANAGE PRODUCTS VIEW -->
+      <div class="table-panel" id="productsView" style="display:none;">
+        <div class="table-toolbar">
+          <h3>Manage Product Plans &amp; Stock</h3>
+          <span style="font-size:12px;color:var(--muted);">Description optional hai — live website par turant update hota hai.</span>
+        </div>
+        <form class="pm-form" id="planForm" onsubmit="savePlan(event)">
+          <input type="hidden" id="pmRow" value="" />
+          <input type="text" id="pmProduct" placeholder="Product Name (e.g. Amazon Prime)" required />
+          <input type="text" id="pmPlan" placeholder="Plan (e.g. 6 Months)" required />
+          <input type="number" id="pmPrice" placeholder="Price ₹" required />
+          <select id="pmStock">
+            <option value="In Stock">In Stock</option>
+            <option value="Out of Stock">Out of Stock</option>
+          </select>
+          <button type="submit" class="btn btn-primary" id="pmSaveBtn">+ Save Plan</button>
+          <div class="pm-desc-row">
+            <textarea id="pmDesc" rows="2" placeholder="Optional Description (e.g. Private account, 4K Ultra HD, full warranty...)"></textarea>
+          </div>
+        </form>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Product</th>
+                <th>Plan</th>
+                <th>Price (₹)</th>
+                <th>Stock</th>
+                <th>Description</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="productsBody">
+              <tr><td colspan="6" class="empty">Loading product plans...</td></tr>
+            </tbody>
+          </table>
+        </div>
       </div>
     </div>
   </div>
 
+  <!-- EDIT LEAD MODAL -->
   <div class="modal-overlay" id="editModal">
     <div class="modal-box">
       <h3>Edit Lead Details</h3>
@@ -259,7 +533,22 @@
 
     let allLeads = [];
     let allPlans = [];
-    let activeTab = "ALL";
+    let currentView = "OVERVIEW";
+    let charts = {};
+
+    // Restore theme
+    if (localStorage.getItem("px_admin_theme") === "dark") {
+      document.body.classList.add("dark");
+      document.getElementById("themeBtn").textContent = "☀️ Light";
+    }
+
+    function toggleTheme() {
+      document.body.classList.toggle("dark");
+      const isDark = document.body.classList.contains("dark");
+      localStorage.setItem("px_admin_theme", isDark ? "dark" : "light");
+      document.getElementById("themeBtn").textContent = isDark ? "☀️ Light" : "🌙 Dark";
+      if (allLeads.length) renderAnalytics();
+    }
 
     function unlock() {
       if (document.getElementById("adminPass").value === ADMIN_PASS) {
@@ -272,41 +561,81 @@
 
     function refreshAll() { loadLeads(); loadPlans(); }
 
-    function switchTab(tab, btn) {
-      activeTab = tab;
-      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+    function switchView(view, btn) {
+      currentView = view;
+      document.querySelectorAll(".nav-item").forEach(b => b.classList.remove("active"));
       if (btn) btn.classList.add("active");
-      if (tab === "MANAGE_PRODUCTS") {
-        document.getElementById("leadsSection").style.display = "none";
-        document.getElementById("productsSection").style.display = "block";
+      document.getElementById("sidebar").classList.remove("open");
+
+      const ov = document.getElementById("overviewView");
+      const lv = document.getElementById("leadsView");
+      const pv = document.getElementById("productsView");
+
+      ov.style.display = "none";
+      lv.style.display = "none";
+      pv.style.display = "none";
+
+      if (view === "OVERVIEW") {
+        ov.style.display = "block";
+        document.getElementById("pageTitle").textContent = "Overview";
+        document.getElementById("pageSub").textContent = "Real-time leads, conversion funnel & product performance";
+        renderAnalytics();
+      } else if (view === "MANAGE_PRODUCTS") {
+        pv.style.display = "block";
+        document.getElementById("pageTitle").textContent = "Manage Products";
+        document.getElementById("pageSub").textContent = "Add, edit, price & toggle stock status live";
         renderPlans();
       } else {
-        document.getElementById("leadsSection").style.display = "block";
-        document.getElementById("productsSection").style.display = "none";
-        document.getElementById("leadsHeading").textContent = tab === "ALL" ? "All Leads" : tab + " Entries";
+        lv.style.display = "block";
+        const label = view === "ALL" ? "All Leads" : view + " Entries";
+        document.getElementById("pageTitle").textContent = label;
+        document.getElementById("tableHeading").textContent = label;
+        document.getElementById("pageSub").textContent = "Edit customer details, update status & chat directly";
         renderLeads();
       }
     }
 
+    function onDateFilterChange() {
+      updateSidebarCounts();
+      if (currentView === "OVERVIEW") renderAnalytics();
+      else if (currentView !== "MANAGE_PRODUCTS") renderLeads();
+    }
+
+    function getDateFilteredLeads() {
+      const df = document.getElementById("dateFilter").value;
+      if (df === "ALL") return allLeads;
+      const now = new Date();
+      const todayStr = now.toISOString().slice(0, 10);
+      return allLeads.filter(l => {
+        if (!l.timestamp) return false;
+        const d = new Date(l.timestamp);
+        if (df === "TODAY") return d.toISOString().slice(0, 10) === todayStr;
+        const days = (now - d) / 86400000;
+        if (df === "7D") return days <= 7;
+        if (df === "30D") return days <= 30;
+        return true;
+      });
+    }
+
     async function loadLeads() {
-      const tbody = document.getElementById("leadsBody");
-      tbody.innerHTML = `<tr><td colspan="9" class="empty">Loading live leads...</td></tr>`;
       try {
         const res = await fetch(CRM_API);
         const data = await res.json();
         allLeads = (Array.isArray(data) ? data : [])
           .filter(l => l.name !== "New Visitor" && l.product !== "Site Access (Visit)")
           .reverse();
-        updateCounts();
-        renderLeads();
+        updateSidebarCounts();
+        if (currentView === "OVERVIEW") renderAnalytics();
+        else if (currentView !== "MANAGE_PRODUCTS") renderLeads();
       } catch (e) {
-        tbody.innerHTML = `<tr><td colspan="9" class="empty" style="color:#e11d48;">Data load nahi hua. Apps Script mein New version Deploy check karein.</td></tr>`;
+        document.getElementById("leadsBody").innerHTML = `<tr><td colspan="9" class="empty" style="color:#dc2626;">Data load nahi hua. Apps Script mein New version Deploy check karein.</td></tr>`;
       }
     }
 
-    function updateCounts() {
+    function updateSidebarCounts() {
+      const list = getDateFilteredLeads();
       let cNew = 0, cCon = 0, cCls = 0, cWrk = 0, cPrd = 0;
-      allLeads.forEach(l => {
+      list.forEach(l => {
         const s = (l.status || "New").toLowerCase();
         if (s.includes("contect") || s.includes("contact")) cCon++;
         else if (s.includes("close")) cCls++;
@@ -314,12 +643,167 @@
         else if (s.includes("prod")) cPrd++;
         else cNew++;
       });
-      document.getElementById("cntALL").textContent = allLeads.length;
-      document.getElementById("cntNew").textContent = cNew;
-      document.getElementById("cntContected").textContent = cCon;
-      document.getElementById("cntClosed").textContent = cCls;
-      document.getElementById("cntWorking").textContent = cWrk;
-      document.getElementById("cntProduct").textContent = cPrd;
+      document.getElementById("sbALL").textContent = list.length;
+      document.getElementById("sbNew").textContent = cNew;
+      document.getElementById("sbContected").textContent = cCon;
+      document.getElementById("sbClosed").textContent = cCls;
+      document.getElementById("sbWorking").textContent = cWrk;
+      document.getElementById("sbProduct").textContent = cPrd;
+    }
+
+    function makeSpark(id, data, color) {
+      if (charts[id]) charts[id].destroy();
+      const ctx = document.getElementById(id);
+      if (!ctx) return;
+      charts[id] = new Chart(ctx, {
+        type: "line",
+        data: { labels: data.map((_, i) => i), datasets: [{ data, borderColor: color, borderWidth: 2, pointRadius: 0, fill: true, backgroundColor: color + "18", tension: 0.4 }] },
+        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false }, tooltip: { enabled: false } }, scales: { x: { display: false }, y: { display: false } } }
+      });
+    }
+
+    function renderAnalytics() {
+      const list = getDateFilteredLeads();
+      const isDark = document.body.classList.contains("dark");
+      const textColor = isDark ? "#94a3b8" : "#64748b";
+      const gridColor = isDark ? "rgba(255,255,255,0.06)" : "rgba(15,23,42,0.06)";
+
+      const todayStr = new Date().toISOString().slice(0, 10);
+      let cToday = 0, cNew = 0, cCon = 0, cCls = 0, cWrk = 0, cPrd = 0;
+
+      const dayCounts = {};
+      for (let i = 13; i >= 0; i--) {
+        const d = new Date(); d.setDate(d.getDate() - i);
+        dayCounts[d.toISOString().slice(0, 10)] = 0;
+      }
+
+      const prodMap = {};
+      const cityMap = {};
+
+      list.forEach(l => {
+        const dStr = l.timestamp ? new Date(l.timestamp).toISOString().slice(0, 10) : "";
+        if (dStr === todayStr) cToday++;
+        if (dayCounts[dStr] !== undefined) dayCounts[dStr]++;
+
+        const s = (l.status || "New").toLowerCase();
+        if (s.includes("contect") || s.includes("contact")) cCon++;
+        else if (s.includes("close")) cCls++;
+        else if (s.includes("work")) cWrk++;
+        else if (s.includes("prod")) cPrd++;
+        else cNew++;
+
+        if (l.product && l.product !== "Website Entry (Popup Gate)") {
+          prodMap[l.product] = (prodMap[l.product] || 0) + 1;
+        }
+        if (l.city && l.city !== "-") {
+          const c = l.city.trim();
+          cityMap[c] = (cityMap[c] || 0) + 1;
+        }
+      });
+
+      const conv = list.length ? Math.round((cCls / list.length) * 100) : 0;
+      document.getElementById("kpiTotal").textContent = list.length;
+      document.getElementById("kpiToday").textContent = cToday;
+      document.getElementById("kpiClosed").textContent = cCls;
+      document.getElementById("kpiConvRate").textContent = conv + "%";
+      document.getElementById("kpiProduct").textContent = cPrd;
+
+      const dailyVals = Object.values(dayCounts);
+      makeSpark("sparkTotal", dailyVals.slice(-7), "#2563eb");
+      makeSpark("sparkToday", dailyVals.slice(-7).map(v => Math.max(0, v)), "#d97706");
+      makeSpark("sparkClosed", [0, 1, 1, 2, cCls ? 2 : 0, cCls], "#16a34a");
+      makeSpark("sparkProd", [0, 1, 2, 1, 3, cPrd], "#7c3aed");
+
+      // Daily Trend Chart
+      if (charts.daily) charts.daily.destroy();
+      charts.daily = new Chart(document.getElementById("dailyChart"), {
+        type: "line",
+        data: {
+          labels: Object.keys(dayCounts).map(d => d.slice(5)),
+          datasets: [{
+            label: "Leads",
+            data: dailyVals,
+            borderColor: "#2563eb",
+            backgroundColor: "rgba(37,99,235,0.14)",
+            fill: true, tension: 0.4, borderWidth: 2.5, pointRadius: 3
+          }]
+        },
+        options: {
+          responsive: true, maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: {
+            x: { ticks: { color: textColor }, grid: { display: false } },
+            y: { beginAtZero: true, ticks: { color: textColor, precision: 0 }, grid: { color: gridColor } }
+          }
+        }
+      });
+
+      // Funnel Bars
+      const maxF = Math.max(list.length, 1);
+      const funnelItems = [
+        { name: "1. New", val: cNew, color: "#2563eb" },
+        { name: "2. Contected", val: cCon, color: "#f59e0b" },
+        { name: "4. On Working", val: cWrk, color: "#7c3aed" },
+        { name: "5. Product", val: cPrd, color: "#db2777" },
+        { name: "3. Closed", val: cCls, color: "#16a34a" }
+      ];
+      document.getElementById("funnelContainer").innerHTML = funnelItems.map(f => {
+        const pct = Math.max(4, Math.round((f.val / maxF) * 100));
+        return `
+          <div class="funnel-row">
+            <span class="funnel-name">${f.name}</span>
+            <div class="funnel-track"><div class="funnel-fill" style="width:${pct}%;background:${f.color};">${pct}%</div></div>
+            <span class="funnel-num">${f.val}</span>
+          </div>
+        `;
+      }).join("");
+
+      // Top Products Horizontal Bar
+      const topProds = Object.entries(prodMap).sort((a, b) => b[1] - a[1]).slice(0, 6);
+      if (charts.topProd) charts.topProd.destroy();
+      charts.topProd = new Chart(document.getElementById("topProdChart"), {
+        type: "bar",
+        data: {
+          labels: topProds.length ? topProds.map(x => x[0]) : ["No Inquiries"],
+          datasets: [{ data: topProds.length ? topProds.map(x => x[1]) : [0], backgroundColor: ["#2563eb","#7c3aed","#db2777","#16a34a","#f59e0b","#0ea5e9"], borderRadius: 6 }]
+        },
+        options: {
+          indexAxis: "y", responsive: true, maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: {
+            x: { beginAtZero: true, ticks: { color: textColor, precision: 0 }, grid: { color: gridColor } },
+            y: { ticks: { color: textColor }, grid: { display: false } }
+          }
+        }
+      });
+
+      // Status Donut
+      if (charts.donut) charts.donut.destroy();
+      charts.donut = new Chart(document.getElementById("statusDonut"), {
+        type: "doughnut",
+        data: {
+          labels: ["New", "Contected", "Closed", "On Working", "Product"],
+          datasets: [{ data: [cNew, cCon, cCls, cWrk, cPrd], backgroundColor: ["#2563eb","#f59e0b","#16a34a","#7c3aed","#db2777"], borderWidth: 0 }]
+        },
+        options: {
+          responsive: true, maintainAspectRatio: false, cutout: "68%",
+          plugins: { legend: { position: "bottom", labels: { color: textColor, boxWidth: 10, font: { size: 11 } } } }
+        }
+      });
+
+      // Top Cities
+      const topCities = Object.entries(cityMap).sort((a, b) => b[1] - a[1]).slice(0, 6);
+      const maxC = topCities.length ? topCities[0][1] : 1;
+      document.getElementById("topCities").innerHTML = topCities.length
+        ? topCities.map(([c, v]) => `
+            <div class="city-row">
+              <strong>${c}</strong>
+              <div class="city-bar-wrap">
+                <div class="city-bar"><div class="city-bar-fill" style="width:${Math.round((v/maxC)*100)}%"></div></div>
+                <span style="font-size:12px;color:var(--muted);width:20px;text-align:right;">${v}</span>
+              </div>
+            </div>`).join("")
+        : `<div class="empty" style="padding:20px;">No city data yet.</div>`;
     }
 
     function statusClass(s) {
@@ -333,8 +817,8 @@
 
     function renderLeads() {
       const q = document.getElementById("searchBox").value.toLowerCase().trim();
-      const filtered = allLeads.filter(l => {
-        if (activeTab !== "ALL" && (l.status || "New").toLowerCase() !== activeTab.toLowerCase()) return false;
+      const filtered = getDateFilteredLeads().filter(l => {
+        if (currentView !== "ALL" && (l.status || "New").toLowerCase() !== currentView.toLowerCase()) return false;
         if (q) {
           const t = `${l.name} ${l.phone} ${l.email} ${l.city} ${l.state} ${l.product}`.toLowerCase();
           if (!t.includes(q)) return false;
@@ -362,9 +846,9 @@
             <td>${l.product || "-"}</td>
             <td><select class="status-select ${statusClass(l.status)}" onchange="changeStatus(${l.row}, this)">${opts}</select></td>
             <td>
-              <button class="action-btn edit" onclick='openEditModal(${JSON.stringify(l).replace(/'/g, "&#39;")})'>✏️ Edit</button>
-              <a class="action-btn wa" href="https://wa.me/${waPhone}?text=${encodeURIComponent('Hi ' + (l.name || '') + ', thanks for contacting PRINCEXTORE!')}" target="_blank">WA</a>
-              <a class="action-btn call" href="tel:${cleanPhone}">Call</a>
+              <button class="act-btn act-edit" onclick='openEditModal(${JSON.stringify(l).replace(/'/g, "&#39;")})'>✏️ Edit</button>
+              <a class="act-btn act-wa" href="https://wa.me/${waPhone}?text=${encodeURIComponent('Hi ' + (l.name || '') + ', thanks for contacting PRINCEXTORE!')}" target="_blank">WA</a>
+              <a class="act-btn act-call" href="tel:${cleanPhone}">Call</a>
             </td>
           </tr>
         `;
@@ -376,7 +860,7 @@
       el.className = "status-select " + statusClass(val);
       const item = allLeads.find(x => x.row === row);
       if (item) item.status = val;
-      updateCounts();
+      updateSidebarCounts();
       await fetch(CRM_API, {
         method: "POST", mode: "no-cors",
         headers: { "Content-Type": "text/plain;charset=utf-8" },
@@ -419,7 +903,8 @@
         const res = await fetch(CRM_API + "?type=products");
         const data = await res.json();
         allPlans = Array.isArray(data) ? data : [];
-        if (activeTab === "MANAGE_PRODUCTS") renderPlans();
+        document.getElementById("sbPlans").textContent = allPlans.length;
+        if (currentView === "MANAGE_PRODUCTS") renderPlans();
       } catch (e) { console.error(e); }
     }
 
@@ -435,10 +920,10 @@
           <td>${p.plan}</td>
           <td>₹${p.price}</td>
           <td><span class="${p.stock === 'Out of Stock' ? 'badge-out' : 'badge-in'}">${p.stock}</span></td>
-          <td style="max-width:240px;white-space:normal;font-size:12.5px;color:#475569;">${p.description || '-'}</td>
+          <td style="max-width:240px;white-space:normal;font-size:12px;color:var(--muted);">${p.description || '-'}</td>
           <td>
-            <button class="action-btn edit" onclick='editPlan(${JSON.stringify(p).replace(/'/g, "&#39;")})'>✏️ Edit</button>
-            <button class="action-btn btn-danger" onclick="deletePlan(${p.row})">🗑 Delete</button>
+            <button class="act-btn act-edit" onclick='editPlan(${JSON.stringify(p).replace(/'/g, "&#39;")})'>✏️ Edit</button>
+            <button class="act-btn btn-danger" onclick="deletePlan(${p.row})">🗑 Delete</button>
           </td>
         </tr>
       `).join("");
@@ -490,7 +975,7 @@
 
     function exportCSV() {
       const headers = ["Timestamp", "Name", "Phone", "Email", "City", "State", "Product", "Status"];
-      const rows = allLeads.map(l => [l.timestamp, l.name, l.phone, l.email, l.city, l.state, l.product, l.status]
+      const rows = getDateFilteredLeads().map(l => [l.timestamp, l.name, l.phone, l.email, l.city, l.state, l.product, l.status]
         .map(v => `"${String(v || "").replace(/"/g, '""')}"`).join(","));
       const csv = [headers.join(","), ...rows].join("\n");
       const a = document.createElement("a");
@@ -501,3 +986,4 @@
   </script>
 </body>
 </html>
+Displaying admin.html.
