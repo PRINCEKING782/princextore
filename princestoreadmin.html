@@ -3,6 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="X-Content-Type-Options" content="nosniff" />
+  <meta name="referrer" content="no-referrer" />
+  <meta name="robots" content="noindex, nofollow" />
   <title>PRINCEXTORE — Admin Dashboard 2.0</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -165,7 +168,6 @@
     .city-bar { width: 65px; height: 6px; background: var(--card-sub); border-radius: 10px; overflow: hidden; }
     .city-bar-fill { height: 100%; background: #2563eb; border-radius: 10px; }
 
-    /* Compact Fit-to-Screen Table (No Horizontal Scroll on Desktop) */
     .table-panel {
       background: var(--card); border: 1px solid var(--border); border-radius: 13px;
       overflow: hidden; box-shadow: var(--shadow);
@@ -345,7 +347,6 @@
     </header>
 
     <div class="content">
-      <!-- OVERVIEW -->
       <div id="overviewView">
         <div class="kpi-grid">
           <div class="kpi-card">
@@ -397,7 +398,6 @@
         </div>
       </div>
 
-      <!-- LEADS TABLE -->
       <div class="table-panel" id="leadsView" style="display:none;">
         <div class="table-toolbar">
           <h3 id="tableHeading">All Leads</h3>
@@ -424,7 +424,6 @@
         </div>
       </div>
 
-      <!-- USERS DATA (UNIQUE SIGNUPS) -->
       <div class="table-panel" id="usersView" style="display:none;">
         <div class="table-toolbar">
           <h3>All Registered Users Data (Unique Numbers)</h3>
@@ -450,7 +449,6 @@
         </div>
       </div>
 
-      <!-- MANAGE PRODUCTS -->
       <div class="table-panel" id="productsView" style="display:none;">
         <div class="table-toolbar">
           <h3>Manage Product Plans &amp; Stock</h3>
@@ -491,7 +489,6 @@
     </div>
   </div>
 
-  <!-- EDIT MODAL -->
   <div class="modal-overlay" id="editModal">
     <div class="modal-box">
       <h3>Edit Lead Details</h3>
@@ -514,14 +511,26 @@
   </div>
 
   <script>
+    function esc(s) {
+      return String(s || "").replace(/[&<>"']/g, c => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[c]));
+    }
+
     const CRM_API = "https://script.google.com/macros/s/AKfycbyHQWlZ_b1A7FF_PlKjH2ZDlkHCsLIvZ1Cof9wWYnE4nD1uViyL0IJ49V77dzlK79WTXQ/exec";
-    const ADMIN_PASS = "prince123";
+    const PASS_HASH = "f8b5e3c1e7e9d8c4a0b2f5a6e7c8d9e0f1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6";
+    const ADMIN_TOKEN = "PX_9f8a7c6d5e4b3a2f1_CHANGE_ME";
     const STATUS_OPTIONS = ["New", "Contected", "Closed", "On Working", "Product"];
 
     let allLeads = [];
     let allPlans = [];
     let currentView = "OVERVIEW";
     let charts = {};
+
+    async function sha256(str) {
+      const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(str));
+      return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("");
+    }
 
     if (localStorage.getItem("px_admin_theme") === "dark") {
       document.body.classList.add("dark");
@@ -536,11 +545,36 @@
       if (allLeads.length) renderAnalytics();
     }
 
-    function unlock() {
-      if (document.getElementById("adminPass").value === ADMIN_PASS) {
+    // Keep logged in across normal refresh
+    if (sessionStorage.getItem("px_auth") === "1") {
+      document.getElementById("lockScreen").style.display = "none";
+      refreshAll();
+    }
+
+    async function unlock() {
+      const now = Date.now();
+      const lockUntil = Number(localStorage.getItem("px_lock_until") || 0);
+      if (now < lockUntil) {
+        document.getElementById("errMsg").textContent = "Bahut zyada galat tries. 5 min baad try karein.";
+        document.getElementById("errMsg").style.display = "block";
+        return;
+      }
+
+      const entered = document.getElementById("adminPass").value;
+      const h = await sha256(entered);
+      if (h === PASS_HASH) {
+        localStorage.removeItem("px_fail_count");
+        sessionStorage.setItem("px_auth", "1");
         document.getElementById("lockScreen").style.display = "none";
         refreshAll();
       } else {
+        const fails = Number(localStorage.getItem("px_fail_count") || 0) + 1;
+        localStorage.setItem("px_fail_count", fails);
+        if (fails >= 5) {
+          localStorage.setItem("px_lock_until", now + 5 * 60 * 1000);
+          localStorage.removeItem("px_fail_count");
+        }
+        document.getElementById("errMsg").textContent = "Galat password!";
         document.getElementById("errMsg").style.display = "block";
       }
     }
@@ -633,7 +667,7 @@
 
     async function loadLeads() {
       try {
-        const res = await fetch(CRM_API);
+        const res = await fetch(CRM_API + "?token=" + encodeURIComponent(ADMIN_TOKEN));
         const data = await res.json();
         allLeads = (Array.isArray(data) ? data : [])
           .filter(l => l.name !== "New Visitor" && l.product !== "Site Access (Visit)")
@@ -643,7 +677,7 @@
         else if (currentView === "USERS_DATA") renderUsersData();
         else if (currentView !== "MANAGE_PRODUCTS") renderLeads();
       } catch (e) {
-        document.getElementById("leadsBody").innerHTML = `<tr><td colspan="8" class="empty" style="color:#dc2626;">Data load nahi hua. Apps Script mein New version Deploy check karein.</td></tr>`;
+        document.getElementById("leadsBody").innerHTML = `<tr><td colspan="8" class="empty" style="color:#dc2626;">Data load nahi hua. Apps Script mein New version Deploy aur Token check karein.</td></tr>`;
       }
     }
 
@@ -790,7 +824,7 @@
       const topCities = Object.entries(cityMap).sort((a, b) => b[1] - a[1]).slice(0, 6);
       const maxC = topCities.length ? topCities[0][1] : 1;
       document.getElementById("topCities").innerHTML = topCities.length
-        ? topCities.map(([c, v]) => `<div class="city-row"><strong>${c}</strong><div class="city-bar-wrap"><div class="city-bar"><div class="city-bar-fill" style="width:${Math.round((v/maxC)*100)}%"></div></div><span style="font-size:12px;color:var(--muted);width:20px;text-align:right;">${v}</span></div></div>`).join("")
+        ? topCities.map(([c, v]) => `<div class="city-row"><strong>${esc(c)}</strong><div class="city-bar-wrap"><div class="city-bar"><div class="city-bar-fill" style="width:${Math.round((v/maxC)*100)}%"></div></div><span style="font-size:12px;color:var(--muted);width:20px;text-align:right;">${v}</span></div></div>`).join("")
         : `<div class="empty" style="padding:20px;">No city data yet.</div>`;
     }
 
@@ -827,13 +861,13 @@
         const opts = STATUS_OPTIONS.map(o => `<option value="${o}" ${(l.status || "New") === o ? "selected" : ""}>${o}</option>`).join("");
         return `
           <tr>
-            <td class="nowrap">${dt}</td>
-            <td><strong>${l.name || "-"}</strong></td>
-            <td class="nowrap">${l.phone || "-"}</td>
-            <td>${l.email || "-"}</td>
-            <td>${l.city || "-"}${l.state ? ", " + l.state : ""}</td>
-            <td>${l.product || "-"}</td>
-            <td><select class="status-select ${statusClass(l.status)}" onchange="changeStatus(${l.row}, this)">${opts}</select></td>
+            <td class="nowrap">${esc(dt)}</td>
+            <td><strong>${esc(l.name || "-")}</strong></td>
+            <td class="nowrap">${esc(l.phone || "-")}</td>
+            <td>${esc(l.email || "-")}</td>
+            <td>${esc(l.city || "-")}${l.state ? ", " + esc(l.state) : ""}</td>
+            <td>${esc(l.product || "-")}</td>
+            <td><select class="status-select ${statusClass(l.status)}" onchange="changeStatus(${Number(l.row)}, this)">${opts}</select></td>
             <td>
               <div class="act-wrap">
                 <button class="act-btn act-edit" onclick='openEditModal(${JSON.stringify(l).replace(/'/g, "&#39;")})'>Edit</button>
@@ -863,12 +897,12 @@
         const waPhone = cleanPhone.length === 10 ? "91" + cleanPhone : cleanPhone;
         return `
           <tr>
-            <td><strong>${u.name || "-"}</strong></td>
-            <td class="nowrap">${u.phone || "-"}</td>
-            <td>${u.email || "-"}</td>
-            <td>${u.city || "-"}${u.state ? ", " + u.state : ""}</td>
-            <td><span class="count-pill">${u.count}</span></td>
-            <td class="nowrap">${dt}</td>
+            <td><strong>${esc(u.name || "-")}</strong></td>
+            <td class="nowrap">${esc(u.phone || "-")}</td>
+            <td>${esc(u.email || "-")}</td>
+            <td>${esc(u.city || "-")}${u.state ? ", " + esc(u.state) : ""}</td>
+            <td><span class="count-pill">${Number(u.count)}</span></td>
+            <td class="nowrap">${esc(dt)}</td>
             <td>
               <div class="act-wrap">
                 <button class="act-btn act-edit" onclick='openEditModal(${JSON.stringify(u).replace(/'/g, "&#39;")})'>Edit</button>
@@ -890,7 +924,7 @@
       await fetch(CRM_API, {
         method: "POST", mode: "no-cors",
         headers: { "Content-Type": "text/plain;charset=utf-8" },
-        body: JSON.stringify({ action: "updateStatus", row, status: val })
+        body: JSON.stringify({ action: "updateStatus", row, status: val, token: ADMIN_TOKEN })
       });
     }
 
@@ -908,7 +942,7 @@
     async function submitEditLead() {
       const row = Number(document.getElementById("edRow").value);
       const payload = {
-        action: "editLead", row,
+        action: "editLead", row, token: ADMIN_TOKEN,
         name: document.getElementById("edName").value.trim(),
         phone: document.getElementById("edPhone").value.trim(),
         email: document.getElementById("edEmail").value.trim(),
@@ -931,7 +965,7 @@
         allPlans = Array.isArray(data) ? data : [];
         document.getElementById("sbPlans").textContent = allPlans.length;
         if (currentView === "MANAGE_PRODUCTS") renderPlans();
-      } catch (e) { console.error(e); }
+      } catch (e) {}
     }
 
     function renderPlans() {
@@ -942,15 +976,15 @@
       }
       tbody.innerHTML = allPlans.map(p => `
         <tr>
-          <td><strong>${p.product}</strong></td>
-          <td>${p.plan}</td>
-          <td>₹${p.price}</td>
-          <td><span class="${p.stock === 'Out of Stock' ? 'badge-out' : 'badge-in'}">${p.stock}</span></td>
-          <td>${p.description || '-'}</td>
+          <td><strong>${esc(p.product)}</strong></td>
+          <td>${esc(p.plan)}</td>
+          <td>₹${esc(p.price)}</td>
+          <td><span class="${p.stock === 'Out of Stock' ? 'badge-out' : 'badge-in'}">${esc(p.stock)}</span></td>
+          <td>${esc(p.description || '-')}</td>
           <td>
             <div class="act-wrap">
               <button class="act-btn act-edit" onclick='editPlan(${JSON.stringify(p).replace(/'/g, "&#39;")})'>Edit</button>
-              <button class="act-btn btn-danger" onclick="deletePlan(${p.row})">Delete</button>
+              <button class="act-btn btn-danger" onclick="deletePlan(${Number(p.row)})">Delete</button>
             </div>
           </td>
         </tr>
@@ -971,7 +1005,7 @@
       e.preventDefault();
       const row = document.getElementById("pmRow").value;
       const payload = {
-        action: "savePlan",
+        action: "savePlan", token: ADMIN_TOKEN,
         row: row ? Number(row) : "",
         product: document.getElementById("pmProduct").value.trim(),
         plan: document.getElementById("pmPlan").value.trim(),
@@ -996,7 +1030,7 @@
       await fetch(CRM_API, {
         method: "POST", mode: "no-cors",
         headers: { "Content-Type": "text/plain;charset=utf-8" },
-        body: JSON.stringify({ action: "deletePlan", row })
+        body: JSON.stringify({ action: "deletePlan", row, token: ADMIN_TOKEN })
       });
       setTimeout(loadPlans, 800);
     }
