@@ -1,5 +1,3 @@
-admin.html
-100%
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -23,13 +21,7 @@ admin.html
       --muted: #64748b;
       --border: #e5e9f2;
       --shadow: 0 2px 12px rgba(15, 23, 42, 0.04);
-      --green: #16a34a;
-      --amber: #d97706;
-      --purple: #7c3aed;
-      --pink: #db2777;
-      --red: #dc2626;
     }
-
     body.dark {
       --bg: #0b1120;
       --sidebar: #111827;
@@ -45,9 +37,8 @@ admin.html
     }
 
     * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Plus Jakarta Sans', sans-serif; }
-    body { background: var(--bg); color: var(--text); min-height: 100vh; display: flex; transition: background 0.25s, color 0.25s; }
+    body { background: var(--bg); color: var(--text); min-height: 100vh; display: flex; }
 
-    /* ==================== PASSWORD LOCK ==================== */
     #lockScreen {
       position: fixed; inset: 0; background: radial-gradient(circle at top right, #1e3a8a, #0f172a 65%);
       display: flex; align-items: center; justify-content: center; z-index: 9999; padding: 16px;
@@ -66,159 +57,143 @@ admin.html
       width: 100%; padding: 12px 14px; border: 1.5px solid #cbd5e1;
       border-radius: 10px; font-size: 15px; margin-bottom: 12px; outline: none;
     }
-    .lock-card input:focus { border-color: #2563eb; }
     .lock-card button {
       width: 100%; padding: 12px; background: #0f2547; color: #fff; border: none;
       border-radius: 10px; font-weight: 700; font-size: 15px; cursor: pointer;
     }
-    .lock-card button:hover { background: #1e3a8a; }
 
-    /* ==================== SIDEBAR ==================== */
     .sidebar {
-      width: 245px; background: var(--sidebar); border-right: 1px solid var(--border);
+      width: 228px; background: var(--sidebar); border-right: 1px solid var(--border);
       display: flex; flex-direction: column; position: fixed; top: 0; left: 0; bottom: 0; z-index: 60;
-      transition: transform 0.25s ease, background 0.25s;
     }
     .sb-brand {
-      padding: 20px 20px 16px; display: flex; align-items: center; gap: 10px;
-      border-bottom: 1px solid var(--border);
+      padding: 18px 18px 14px; display: flex; align-items: center; gap: 10px; border-bottom: 1px solid var(--border);
     }
     .sb-icon {
-      width: 34px; height: 34px; border-radius: 10px; background: linear-gradient(135deg, #2563eb, #0f2547);
-      color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 16px;
+      width: 32px; height: 32px; border-radius: 9px; background: linear-gradient(135deg, #2563eb, #0f2547);
+      color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 15px;
     }
-    .sb-brand span { font-family: 'DM Serif Display', serif; font-size: 20px; color: var(--text); letter-spacing: 0.3px; }
-    .sb-section { padding: 14px 16px 6px; font-size: 10.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.8px; color: var(--muted); }
-    .sb-nav { padding: 0 10px; display: flex; flex-direction: column; gap: 3px; flex: 1; overflow-y: auto; }
+    .sb-brand span { font-family: 'DM Serif Display', serif; font-size: 19px; color: var(--text); }
+    .sb-section { padding: 12px 14px 5px; font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.8px; color: var(--muted); }
+    .sb-nav { padding: 0 8px; display: flex; flex-direction: column; gap: 2px; flex: 1; overflow-y: auto; }
     .nav-item {
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 10px 12px; border-radius: 10px; border: none; background: transparent;
-      color: var(--muted); font-size: 13.5px; font-weight: 600; cursor: pointer; text-align: left; width: 100%;
-      transition: all 0.15s;
+      display: flex; align-items: center; justify-content: space-between; padding: 9px 11px;
+      border-radius: 9px; border: none; background: transparent; color: var(--muted);
+      font-size: 13px; font-weight: 600; cursor: pointer; text-align: left; width: 100%;
     }
     .nav-item:hover { background: var(--card-sub); color: var(--text); }
     .nav-item.active { background: var(--accent-soft); color: var(--accent); font-weight: 700; }
-    .nav-left { display: flex; align-items: center; gap: 10px; }
     .nav-badge {
       font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 20px;
       background: var(--card-sub); color: var(--muted);
     }
     .nav-item.active .nav-badge { background: var(--accent); color: #fff; }
-    .sb-footer {
-      padding: 14px 16px; border-top: 1px solid var(--border); display: flex; align-items: center; gap: 10px;
-    }
+    .sb-footer { padding: 12px 14px; border-top: 1px solid var(--border); display: flex; align-items: center; gap: 10px; }
     .avatar {
-      width: 34px; height: 34px; border-radius: 50%; background: linear-gradient(135deg, #2563eb, #7c3aed);
-      color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 13px;
+      width: 32px; height: 32px; border-radius: 50%; background: linear-gradient(135deg, #2563eb, #7c3aed);
+      color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 12px;
     }
-    .sb-user { font-size: 12.5px; line-height: 1.3; }
+    .sb-user { font-size: 12px; line-height: 1.25; }
     .sb-user strong { display: block; color: var(--text); }
     .sb-user span { color: var(--muted); font-size: 11px; }
 
-    /* ==================== MAIN CONTENT ==================== */
-    .main { margin-left: 245px; flex: 1; min-width: 0; display: flex; flex-direction: column; }
+    .main { margin-left: 228px; flex: 1; min-width: 0; display: flex; flex-direction: column; }
     .topbar {
-      background: var(--card); border-bottom: 1px solid var(--border); padding: 14px 26px;
-      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      background: var(--card); border-bottom: 1px solid var(--border); padding: 12px 20px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
       position: sticky; top: 0; z-index: 40; flex-wrap: wrap;
     }
-    .tb-left { display: flex; align-items: center; gap: 12px; }
+    .tb-left { display: flex; align-items: center; gap: 10px; }
     .mobile-menu-btn {
       display: none; background: var(--card-sub); border: 1px solid var(--border);
-      color: var(--text); padding: 7px 10px; border-radius: 8px; cursor: pointer; font-size: 16px;
+      color: var(--text); padding: 6px 10px; border-radius: 8px; cursor: pointer; font-size: 16px;
     }
-    .tb-title h1 { font-size: 19px; font-weight: 800; color: var(--text); }
-    .tb-title p { font-size: 12px; color: var(--muted); }
-    .tb-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .tb-title h1 { font-size: 18px; font-weight: 800; }
+    .tb-title p { font-size: 11.5px; color: var(--muted); }
+    .tb-actions { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
     .btn {
-      padding: 8px 14px; border-radius: 9px; border: 1px solid var(--border);
-      background: var(--card); color: var(--text); font-size: 12.5px; font-weight: 700;
-      cursor: pointer; display: inline-flex; align-items: center; gap: 6px; transition: all 0.15s;
+      padding: 7px 12px; border-radius: 8px; border: 1px solid var(--border);
+      background: var(--card); color: var(--text); font-size: 12px; font-weight: 700; cursor: pointer;
     }
-    .btn:hover { background: var(--card-sub); }
     .btn-primary { background: #2563eb; color: #fff; border-color: #2563eb; }
-    .btn-primary:hover { background: #1d4ed8; }
     .btn-danger { background: rgba(220,38,38,0.12); color: #dc2626; border-color: rgba(220,38,38,0.25); }
     select.tb-select {
-      padding: 8px 11px; border-radius: 9px; border: 1px solid var(--border);
-      background: var(--card); color: var(--text); font-size: 12.5px; font-weight: 600; outline: none; cursor: pointer;
+      padding: 7px 10px; border-radius: 8px; border: 1px solid var(--border);
+      background: var(--card); color: var(--text); font-size: 12px; font-weight: 600; outline: none;
     }
 
-    .content { padding: 22px 26px 50px; max-width: 1400px; width: 100%; margin: 0 auto; }
+    .content { padding: 16px 18px 40px; width: 100%; }
 
-    /* ==================== KPI CARDS ==================== */
-    .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 18px; }
+    .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 16px; }
     @media (max-width: 1100px) { .kpi-grid { grid-template-columns: repeat(2, 1fr); } }
-    @media (max-width: 560px) { .kpi-grid { grid-template-columns: 1fr; } }
     .kpi-card {
-      background: var(--card); border: 1px solid var(--border); border-radius: 14px;
-      padding: 18px 20px; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 6px;
+      background: var(--card); border: 1px solid var(--border); border-radius: 13px;
+      padding: 15px 17px; box-shadow: var(--shadow);
     }
     .kpi-top { display: flex; justify-content: space-between; align-items: center; }
-    .kpi-label { font-size: 12.5px; font-weight: 600; color: var(--muted); }
-    .kpi-pill { font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 20px; }
+    .kpi-label { font-size: 12px; font-weight: 600; color: var(--muted); }
+    .kpi-pill { font-size: 10.5px; font-weight: 700; padding: 2px 7px; border-radius: 20px; }
     .pill-blue { background: rgba(37,99,235,0.12); color: #2563eb; }
     .pill-green { background: rgba(22,163,74,0.12); color: #16a34a; }
     .pill-amber { background: rgba(217,119,6,0.12); color: #d97706; }
     .pill-purple { background: rgba(124,58,237,0.12); color: #7c3aed; }
-    .kpi-val { font-size: 28px; font-weight: 800; color: var(--text); letter-spacing: -0.5px; }
+    .kpi-val { font-size: 26px; font-weight: 800; margin-top: 4px; }
     .kpi-spark-wrap { position: relative; height: 42px; width: 100%; margin-top: 6px; }
 
-    /* ==================== DASHBOARD 2.0 CHARTS ==================== */
-    .charts-row { display: grid; grid-template-columns: 1.55fr 1fr; gap: 16px; margin-bottom: 18px; }
-    .charts-row-2 { display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: 16px; margin-bottom: 18px; }
+    .charts-row { display: grid; grid-template-columns: 1.55fr 1fr; gap: 14px; margin-bottom: 16px; }
+    .charts-row-2 { display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: 14px; margin-bottom: 16px; }
     @media (max-width: 1050px) { .charts-row, .charts-row-2 { grid-template-columns: 1fr; } }
     .panel {
-      background: var(--card); border: 1px solid var(--border); border-radius: 14px;
-      padding: 18px 20px; box-shadow: var(--shadow);
+      background: var(--card); border: 1px solid var(--border); border-radius: 13px;
+      padding: 16px 18px; box-shadow: var(--shadow);
     }
-    .panel-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
-    .panel-head h3 { font-size: 14.5px; font-weight: 700; color: var(--text); }
-    .panel-head span { font-size: 11.5px; color: var(--muted); font-weight: 600; }
-    .chart-box { position: relative; height: 225px; }
+    .panel-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+    .panel-head h3 { font-size: 14px; font-weight: 700; }
+    .panel-head span { font-size: 11px; color: var(--muted); font-weight: 600; }
+    .chart-box { position: relative; height: 220px; }
 
-    /* Funnel Bars (Starloom style) */
-    .funnel-list { display: flex; flex-direction: column; gap: 11px; margin-top: 6px; }
-    .funnel-row { display: flex; align-items: center; gap: 10px; font-size: 12.5px; }
-    .funnel-name { width: 88px; font-weight: 700; color: var(--text); }
-    .funnel-track { flex: 1; height: 24px; background: var(--card-sub); border-radius: 7px; overflow: hidden; }
-    .funnel-fill {
-      height: 100%; border-radius: 7px; display: flex; align-items: center; justify-content: flex-end;
-      padding-right: 8px; color: #fff; font-size: 11px; font-weight: 700; transition: width 0.5s ease;
-    }
-    .funnel-num { width: 42px; text-align: right; font-weight: 700; color: var(--muted); font-size: 12px; }
+    .funnel-list { display: flex; flex-direction: column; gap: 10px; margin-top: 6px; }
+    .funnel-row { display: flex; align-items: center; gap: 8px; font-size: 12px; }
+    .funnel-name { width: 84px; font-weight: 700; }
+    .funnel-track { flex: 1; height: 22px; background: var(--card-sub); border-radius: 6px; overflow: hidden; }
+    .funnel-fill { height: 100%; border-radius: 6px; display: flex; align-items: center; justify-content: flex-end; padding-right: 7px; color: #fff; font-size: 10.5px; font-weight: 700; }
+    .funnel-num { width: 34px; text-align: right; font-weight: 700; color: var(--muted); }
 
-    /* Top Cities List */
-    .city-list { display: flex; flex-direction: column; gap: 10px; }
-    .city-row { display: flex; align-items: center; justify-content: space-between; font-size: 13px; padding: 6px 0; border-bottom: 1px dashed var(--border); }
-    .city-row:last-child { border-bottom: none; }
+    .city-list { display: flex; flex-direction: column; gap: 9px; }
+    .city-row { display: flex; align-items: center; justify-content: space-between; font-size: 12.5px; padding: 5px 0; border-bottom: 1px dashed var(--border); }
     .city-bar-wrap { display: flex; align-items: center; gap: 8px; }
-    .city-bar { width: 70px; height: 7px; background: var(--card-sub); border-radius: 10px; overflow: hidden; }
+    .city-bar { width: 65px; height: 6px; background: var(--card-sub); border-radius: 10px; overflow: hidden; }
     .city-bar-fill { height: 100%; background: #2563eb; border-radius: 10px; }
 
-    /* ==================== TABLE ==================== */
+    /* Compact Fit-to-Screen Table (No Horizontal Scroll on Desktop) */
     .table-panel {
-      background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+      background: var(--card); border: 1px solid var(--border); border-radius: 13px;
       overflow: hidden; box-shadow: var(--shadow);
     }
     .table-toolbar {
-      padding: 15px 20px; border-bottom: 1px solid var(--border);
+      padding: 13px 16px; border-bottom: 1px solid var(--border);
       display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
     }
     .search-input {
-      padding: 8px 13px; border: 1px solid var(--border); border-radius: 9px;
-      background: var(--card-sub); color: var(--text); font-size: 13px; outline: none; min-width: 240px;
+      padding: 7px 12px; border: 1px solid var(--border); border-radius: 8px;
+      background: var(--card-sub); color: var(--text); font-size: 12.5px; outline: none; min-width: 220px;
     }
-    .search-input:focus { border-color: var(--accent); }
     .table-scroll { overflow-x: auto; }
-    table { width: 100%; border-collapse: collapse; font-size: 13px; }
-    th, td { padding: 12px 14px; text-align: left; border-bottom: 1px solid var(--border); white-space: nowrap; }
-    th { font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; color: var(--muted); font-weight: 700; background: var(--card-sub); }
+    table { width: 100%; border-collapse: collapse; font-size: 11.8px; table-layout: auto; }
+    th, td {
+      padding: 9px 8px; text-align: left; border-bottom: 1px solid var(--border);
+      white-space: normal; word-break: break-word; vertical-align: middle;
+    }
+    th {
+      font-size: 10px; text-transform: uppercase; letter-spacing: 0.4px;
+      color: var(--muted); font-weight: 700; background: var(--card-sub); white-space: nowrap;
+    }
     tr:hover td { background: var(--card-sub); }
+    td.nowrap { white-space: nowrap; }
 
     select.status-select {
-      padding: 5px 8px; border-radius: 7px; font-size: 11.5px; font-weight: 700;
-      border: 1px solid transparent; cursor: pointer; outline: none;
+      padding: 4px 6px; border-radius: 6px; font-size: 11px; font-weight: 700;
+      border: 1px solid transparent; cursor: pointer; outline: none; max-width: 96px;
     }
     .st-new { background: #dbeafe; color: #1d4ed8; }
     .st-contected { background: #fef3c7; color: #b45309; }
@@ -226,30 +201,30 @@ admin.html
     .st-onworking { background: #f3e8ff; color: #7e22ce; }
     .st-product { background: #fce7f3; color: #be185d; }
 
+    .act-wrap { display: flex; gap: 3px; flex-wrap: nowrap; }
     .act-btn {
-      display: inline-flex; align-items: center; gap: 3px; padding: 5px 9px; border-radius: 6px;
-      text-decoration: none; font-size: 11.5px; font-weight: 700; border: none; cursor: pointer; margin-right: 4px;
+      display: inline-flex; align-items: center; padding: 4px 7px; border-radius: 5px;
+      text-decoration: none; font-size: 10.5px; font-weight: 700; border: none; cursor: pointer;
     }
     .act-edit { background: rgba(79,70,229,0.12); color: #4f46e5; }
     .act-wa { background: rgba(22,163,74,0.12); color: #15803d; }
     .act-call { background: rgba(37,99,235,0.12); color: #1d4ed8; }
-    .empty { text-align: center; padding: 40px; color: var(--muted); }
+    .empty { text-align: center; padding: 36px; color: var(--muted); }
 
-    /* Product Manager Form */
     .pm-form {
-      display: grid; grid-template-columns: 1.2fr 1fr 0.8fr 0.9fr auto; gap: 10px;
-      padding: 18px 20px; background: var(--card-sub); border-bottom: 1px solid var(--border);
+      display: grid; grid-template-columns: 1.2fr 1fr 0.8fr 0.9fr auto; gap: 9px;
+      padding: 15px 16px; background: var(--card-sub); border-bottom: 1px solid var(--border);
     }
     .pm-form .pm-desc-row { grid-column: 1 / -1; }
     @media (max-width: 850px) { .pm-form { grid-template-columns: 1fr 1fr; } }
     .pm-form input, .pm-form select, .pm-form textarea {
-      width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: 8px;
-      background: var(--card); color: var(--text); font-size: 13px; outline: none;
+      width: 100%; padding: 9px 11px; border: 1px solid var(--border); border-radius: 8px;
+      background: var(--card); color: var(--text); font-size: 12.5px; outline: none;
     }
-    .badge-in { background: rgba(22,163,74,0.14); color: #16a34a; padding: 4px 10px; border-radius: 20px; font-size: 11.5px; font-weight: 700; }
-    .badge-out { background: rgba(220,38,38,0.14); color: #dc2626; padding: 4px 10px; border-radius: 20px; font-size: 11.5px; font-weight: 700; }
+    .badge-in { background: rgba(22,163,74,0.14); color: #16a34a; padding: 3px 8px; border-radius: 20px; font-size: 11px; font-weight: 700; }
+    .badge-out { background: rgba(220,38,38,0.14); color: #dc2626; padding: 3px 8px; border-radius: 20px; font-size: 11px; font-weight: 700; }
+    .count-pill { background: var(--accent-soft); color: var(--accent); padding: 3px 9px; border-radius: 20px; font-weight: 800; font-size: 11px; }
 
-    /* Modal */
     .modal-overlay {
       position: fixed; inset: 0; background: rgba(15,23,42,0.65); display: none;
       align-items: center; justify-content: center; z-index: 9999; padding: 16px; backdrop-filter: blur(4px);
@@ -271,13 +246,11 @@ admin.html
       .sidebar.open { transform: translateX(0); box-shadow: 10px 0 40px rgba(0,0,0,0.3); }
       .main { margin-left: 0; }
       .mobile-menu-btn { display: inline-flex; }
-      .content { padding: 16px 14px 40px; }
     }
   </style>
 </head>
 <body>
 
-  <!-- PASSWORD LOCK SCREEN -->
   <div id="lockScreen">
     <div class="lock-card">
       <div class="lock-logo">P</div>
@@ -289,7 +262,6 @@ admin.html
     </div>
   </div>
 
-  <!-- SIDEBAR -->
   <aside class="sidebar" id="sidebar">
     <div class="sb-brand">
       <div class="sb-icon">P</div>
@@ -299,38 +271,44 @@ admin.html
     <div class="sb-section">Analytics</div>
     <div class="sb-nav">
       <button class="nav-item active" onclick="switchView('OVERVIEW', this)">
-        <span class="nav-left">📊 Overview</span>
+        <span>📊 Overview</span>
       </button>
 
       <div class="sb-section" style="padding-left:6px;">CRM Leads</div>
       <button class="nav-item" onclick="switchView('ALL', this)">
-        <span class="nav-left">👥 All Leads</span>
+        <span>👥 All Leads</span>
         <span class="nav-badge" id="sbALL">0</span>
       </button>
       <button class="nav-item" onclick="switchView('New', this)">
-        <span class="nav-left">🔵 1. New</span>
+        <span>🔵 1. New</span>
         <span class="nav-badge" id="sbNew">0</span>
       </button>
       <button class="nav-item" onclick="switchView('Contected', this)">
-        <span class="nav-left">🟡 2. Contected</span>
+        <span>🟡 2. Contected</span>
         <span class="nav-badge" id="sbContected">0</span>
       </button>
       <button class="nav-item" onclick="switchView('Closed', this)">
-        <span class="nav-left">🟢 3. Closed</span>
+        <span>🟢 3. Closed</span>
         <span class="nav-badge" id="sbClosed">0</span>
       </button>
       <button class="nav-item" onclick="switchView('On Working', this)">
-        <span class="nav-left">🟣 4. On Working</span>
+        <span>🟣 4. On Working</span>
         <span class="nav-badge" id="sbWorking">0</span>
       </button>
       <button class="nav-item" onclick="switchView('Product', this)">
-        <span class="nav-left">🩷 5. Product</span>
+        <span>🩷 5. Product</span>
         <span class="nav-badge" id="sbProduct">0</span>
+      </button>
+
+      <div class="sb-section" style="padding-left:6px;">Database</div>
+      <button class="nav-item" onclick="switchView('USERS_DATA', this)">
+        <span>🗂 Users Data</span>
+        <span class="nav-badge" id="sbUsers">0</span>
       </button>
 
       <div class="sb-section" style="padding-left:6px;">Store</div>
       <button class="nav-item" onclick="switchView('MANAGE_PRODUCTS', this)">
-        <span class="nav-left">📦 Manage Products</span>
+        <span>📦 Manage Products</span>
         <span class="nav-badge" id="sbPlans">0</span>
       </button>
     </div>
@@ -344,7 +322,6 @@ admin.html
     </div>
   </aside>
 
-  <!-- MAIN AREA -->
   <div class="main">
     <header class="topbar">
       <div class="tb-left">
@@ -368,7 +345,7 @@ admin.html
     </header>
 
     <div class="content">
-      <!-- OVERVIEW ANALYTICS VIEW -->
+      <!-- OVERVIEW -->
       <div id="overviewView">
         <div class="kpi-grid">
           <div class="kpi-card">
@@ -395,47 +372,32 @@ admin.html
 
         <div class="charts-row">
           <div class="panel">
-            <div class="panel-head">
-              <h3>Daily Leads Trend</h3>
-              <span>Last 14 Days</span>
-            </div>
+            <div class="panel-head"><h3>Daily Leads Trend</h3><span>Last 14 Days</span></div>
             <div class="chart-box"><canvas id="dailyChart"></canvas></div>
           </div>
           <div class="panel">
-            <div class="panel-head">
-              <h3>CRM Pipeline Funnel</h3>
-              <span>Status Breakdown</span>
-            </div>
+            <div class="panel-head"><h3>CRM Pipeline Funnel</h3><span>Status Breakdown</span></div>
             <div class="funnel-list" id="funnelContainer"></div>
           </div>
         </div>
 
         <div class="charts-row-2">
           <div class="panel">
-            <div class="panel-head">
-              <h3>Top Products Interested</h3>
-              <span>By Inquiries</span>
-            </div>
+            <div class="panel-head"><h3>Top Products Interested</h3><span>By Inquiries</span></div>
             <div class="chart-box"><canvas id="topProdChart"></canvas></div>
           </div>
           <div class="panel">
-            <div class="panel-head">
-              <h3>Global vs Local</h3>
-              <span>India vs International</span>
-            </div>
+            <div class="panel-head"><h3>Global vs Local</h3><span>India vs International</span></div>
             <div class="chart-box"><canvas id="globalLocalChart"></canvas></div>
           </div>
           <div class="panel">
-            <div class="panel-head">
-              <h3>Top Cities</h3>
-              <span>Lead Locations</span>
-            </div>
+            <div class="panel-head"><h3>Top Cities</h3><span>Lead Locations</span></div>
             <div class="city-list" id="topCities"></div>
           </div>
         </div>
       </div>
 
-      <!-- LEADS TABLE VIEW -->
+      <!-- LEADS TABLE -->
       <div class="table-panel" id="leadsView" style="display:none;">
         <div class="table-toolbar">
           <h3 id="tableHeading">All Leads</h3>
@@ -445,25 +407,50 @@ admin.html
           <table>
             <thead>
               <tr>
-                <th>Date / Time</th>
+                <th>Date</th>
                 <th>Customer</th>
                 <th>Phone</th>
                 <th>Email</th>
-                <th>City</th>
-                <th>State</th>
+                <th>City / State</th>
                 <th>Product</th>
                 <th>Status</th>
                 <th>Actions</th>
               </tr>
             </thead>
             <tbody id="leadsBody">
-              <tr><td colspan="9" class="empty">Loading live leads...</td></tr>
+              <tr><td colspan="8" class="empty">Loading live leads...</td></tr>
             </tbody>
           </table>
         </div>
       </div>
 
-      <!-- MANAGE PRODUCTS VIEW -->
+      <!-- USERS DATA (UNIQUE SIGNUPS) -->
+      <div class="table-panel" id="usersView" style="display:none;">
+        <div class="table-toolbar">
+          <h3>All Registered Users Data (Unique Numbers)</h3>
+          <input type="text" class="search-input" id="userSearchBox" placeholder="Search user name, phone, email, city..." onkeyup="renderUsersData()" />
+        </div>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Customer Name</th>
+                <th>Phone</th>
+                <th>Email</th>
+                <th>City / State</th>
+                <th>Total Activity</th>
+                <th>Last Active</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="usersBody">
+              <tr><td colspan="7" class="empty">Loading users data...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- MANAGE PRODUCTS -->
       <div class="table-panel" id="productsView" style="display:none;">
         <div class="table-toolbar">
           <h3>Manage Product Plans &amp; Stock</h3>
@@ -504,7 +491,7 @@ admin.html
     </div>
   </div>
 
-  <!-- EDIT LEAD MODAL -->
+  <!-- EDIT MODAL -->
   <div class="modal-overlay" id="editModal">
     <div class="modal-box">
       <h3>Edit Lead Details</h3>
@@ -536,7 +523,6 @@ admin.html
     let currentView = "OVERVIEW";
     let charts = {};
 
-    // Restore theme
     if (localStorage.getItem("px_admin_theme") === "dark") {
       document.body.classList.add("dark");
       document.getElementById("themeBtn").textContent = "☀️ Light";
@@ -567,26 +553,28 @@ admin.html
       if (btn) btn.classList.add("active");
       document.getElementById("sidebar").classList.remove("open");
 
-      const ov = document.getElementById("overviewView");
-      const lv = document.getElementById("leadsView");
-      const pv = document.getElementById("productsView");
-
-      ov.style.display = "none";
-      lv.style.display = "none";
-      pv.style.display = "none";
+      document.getElementById("overviewView").style.display = "none";
+      document.getElementById("leadsView").style.display = "none";
+      document.getElementById("usersView").style.display = "none";
+      document.getElementById("productsView").style.display = "none";
 
       if (view === "OVERVIEW") {
-        ov.style.display = "block";
+        document.getElementById("overviewView").style.display = "block";
         document.getElementById("pageTitle").textContent = "Overview";
         document.getElementById("pageSub").textContent = "Real-time leads, conversion funnel & product performance";
         renderAnalytics();
+      } else if (view === "USERS_DATA") {
+        document.getElementById("usersView").style.display = "block";
+        document.getElementById("pageTitle").textContent = "Users Data";
+        document.getElementById("pageSub").textContent = "All unique signup phone numbers & activity count";
+        renderUsersData();
       } else if (view === "MANAGE_PRODUCTS") {
-        pv.style.display = "block";
+        document.getElementById("productsView").style.display = "block";
         document.getElementById("pageTitle").textContent = "Manage Products";
         document.getElementById("pageSub").textContent = "Add, edit, price & toggle stock status live";
         renderPlans();
       } else {
-        lv.style.display = "block";
+        document.getElementById("leadsView").style.display = "block";
         const label = view === "ALL" ? "All Leads" : view + " Entries";
         document.getElementById("pageTitle").textContent = label;
         document.getElementById("tableHeading").textContent = label;
@@ -598,6 +586,7 @@ admin.html
     function onDateFilterChange() {
       updateSidebarCounts();
       if (currentView === "OVERVIEW") renderAnalytics();
+      else if (currentView === "USERS_DATA") renderUsersData();
       else if (currentView !== "MANAGE_PRODUCTS") renderLeads();
     }
 
@@ -617,6 +606,31 @@ admin.html
       });
     }
 
+    function getUniqueUsers() {
+      const map = {};
+      allLeads.forEach(l => {
+        const phoneKey = String(l.phone || "").replace(/[^0-9]/g, "");
+        if (!phoneKey) return;
+        if (!map[phoneKey]) {
+          map[phoneKey] = {
+            row: l.row,
+            name: l.name,
+            phone: l.phone,
+            email: l.email,
+            city: l.city,
+            state: l.state,
+            count: 0,
+            lastActive: l.timestamp
+          };
+        }
+        map[phoneKey].count++;
+        if (l.timestamp && (!map[phoneKey].lastActive || new Date(l.timestamp) > new Date(map[phoneKey].lastActive))) {
+          map[phoneKey].lastActive = l.timestamp;
+        }
+      });
+      return Object.values(map).sort((a, b) => new Date(b.lastActive || 0) - new Date(a.lastActive || 0));
+    }
+
     async function loadLeads() {
       try {
         const res = await fetch(CRM_API);
@@ -626,9 +640,10 @@ admin.html
           .reverse();
         updateSidebarCounts();
         if (currentView === "OVERVIEW") renderAnalytics();
+        else if (currentView === "USERS_DATA") renderUsersData();
         else if (currentView !== "MANAGE_PRODUCTS") renderLeads();
       } catch (e) {
-        document.getElementById("leadsBody").innerHTML = `<tr><td colspan="9" class="empty" style="color:#dc2626;">Data load nahi hua. Apps Script mein New version Deploy check karein.</td></tr>`;
+        document.getElementById("leadsBody").innerHTML = `<tr><td colspan="8" class="empty" style="color:#dc2626;">Data load nahi hua. Apps Script mein New version Deploy check karein.</td></tr>`;
       }
     }
 
@@ -650,6 +665,7 @@ admin.html
       document.getElementById("sbClosed").textContent = cCls;
       document.getElementById("sbWorking").textContent = cWrk;
       document.getElementById("sbProduct").textContent = cPrd;
+      document.getElementById("sbUsers").textContent = getUniqueUsers().length;
     }
 
     function makeSpark(id, data, color) {
@@ -680,6 +696,7 @@ admin.html
 
       const prodMap = {};
       const cityMap = {};
+      let cLocal = 0, cGlobal = 0;
 
       list.forEach(l => {
         const dStr = l.timestamp ? new Date(l.timestamp).toISOString().slice(0, 10) : "";
@@ -700,6 +717,12 @@ admin.html
           const c = l.city.trim();
           cityMap[c] = (cityMap[c] || 0) + 1;
         }
+
+        const phone = String(l.phone || "").replace(/[^0-9]/g, "");
+        const stateCity = `${l.state || ""} ${l.city || ""}`.toLowerCase();
+        const isGlobal = (phone.length > 10 && !phone.startsWith("91")) ||
+          stateCity.includes("usa") || stateCity.includes("uk") || stateCity.includes("canada") || stateCity.includes("dubai");
+        if (isGlobal) cGlobal++; else cLocal++;
       });
 
       const conv = list.length ? Math.round((cCls / list.length) * 100) : 0;
@@ -715,31 +738,20 @@ admin.html
       makeSpark("sparkClosed", [0, 1, 1, 2, cCls ? 2 : 0, cCls], "#16a34a");
       makeSpark("sparkProd", [0, 1, 2, 1, 3, cPrd], "#7c3aed");
 
-      // Daily Trend Chart
       if (charts.daily) charts.daily.destroy();
       charts.daily = new Chart(document.getElementById("dailyChart"), {
         type: "line",
         data: {
           labels: Object.keys(dayCounts).map(d => d.slice(5)),
-          datasets: [{
-            label: "Leads",
-            data: dailyVals,
-            borderColor: "#2563eb",
-            backgroundColor: "rgba(37,99,235,0.14)",
-            fill: true, tension: 0.4, borderWidth: 2.5, pointRadius: 3
-          }]
+          datasets: [{ data: dailyVals, borderColor: "#2563eb", backgroundColor: "rgba(37,99,235,0.14)", fill: true, tension: 0.4, borderWidth: 2.5, pointRadius: 3 }]
         },
         options: {
           responsive: true, maintainAspectRatio: false,
           plugins: { legend: { display: false } },
-          scales: {
-            x: { ticks: { color: textColor }, grid: { display: false } },
-            y: { beginAtZero: true, ticks: { color: textColor, precision: 0 }, grid: { color: gridColor } }
-          }
+          scales: { x: { ticks: { color: textColor }, grid: { display: false } }, y: { beginAtZero: true, ticks: { color: textColor, precision: 0 }, grid: { color: gridColor } } }
         }
       });
 
-      // Funnel Bars
       const maxF = Math.max(list.length, 1);
       const funnelItems = [
         { name: "1. New", val: cNew, color: "#2563eb" },
@@ -750,16 +762,9 @@ admin.html
       ];
       document.getElementById("funnelContainer").innerHTML = funnelItems.map(f => {
         const pct = Math.max(4, Math.round((f.val / maxF) * 100));
-        return `
-          <div class="funnel-row">
-            <span class="funnel-name">${f.name}</span>
-            <div class="funnel-track"><div class="funnel-fill" style="width:${pct}%;background:${f.color};">${pct}%</div></div>
-            <span class="funnel-num">${f.val}</span>
-          </div>
-        `;
+        return `<div class="funnel-row"><span class="funnel-name">${f.name}</span><div class="funnel-track"><div class="funnel-fill" style="width:${pct}%;background:${f.color};">${pct}%</div></div><span class="funnel-num">${f.val}</span></div>`;
       }).join("");
 
-      // Top Products Horizontal Bar
       const topProds = Object.entries(prodMap).sort((a, b) => b[1] - a[1]).slice(0, 6);
       if (charts.topProd) charts.topProd.destroy();
       charts.topProd = new Chart(document.getElementById("topProdChart"), {
@@ -771,48 +776,21 @@ admin.html
         options: {
           indexAxis: "y", responsive: true, maintainAspectRatio: false,
           plugins: { legend: { display: false } },
-          scales: {
-            x: { beginAtZero: true, ticks: { color: textColor, precision: 0 }, grid: { color: gridColor } },
-            y: { ticks: { color: textColor }, grid: { display: false } }
-          }
+          scales: { x: { beginAtZero: true, ticks: { color: textColor, precision: 0 }, grid: { color: gridColor } }, y: { ticks: { color: textColor }, grid: { display: false } } }
         }
       });
 
-      // Global vs Local Circle Chart
-      let cLocal = 0, cGlobal = 0;
-      list.forEach(l => {
-        const phone = String(l.phone || "").replace(/[^0-9]/g, "");
-        const stateCity = `${l.state || ""} ${l.city || ""}`.toLowerCase();
-        const isGlobal = (phone.length > 10 && !phone.startsWith("91")) ||
-          stateCity.includes("usa") || stateCity.includes("united states") ||
-          stateCity.includes("uk") || stateCity.includes("canada") || stateCity.includes("dubai");
-        if (isGlobal) cGlobal++; else cLocal++;
-      });
       if (charts.globalLocal) charts.globalLocal.destroy();
       charts.globalLocal = new Chart(document.getElementById("globalLocalChart"), {
         type: "doughnut",
-        data: {
-          labels: ["Local (India)", "Global (Intl)"],
-          datasets: [{ data: [cLocal, cGlobal], backgroundColor: ["#2563eb", "#10b981"], borderWidth: 0 }]
-        },
-        options: {
-          responsive: true, maintainAspectRatio: false, cutout: "68%",
-          plugins: { legend: { position: "bottom", labels: { color: textColor, boxWidth: 12, font: { size: 12, weight: "600" } } } }
-        }
+        data: { labels: ["Local (India)", "Global (Intl)"], datasets: [{ data: [cLocal, cGlobal], backgroundColor: ["#2563eb", "#10b981"], borderWidth: 0 }] },
+        options: { responsive: true, maintainAspectRatio: false, cutout: "68%", plugins: { legend: { position: "bottom", labels: { color: textColor, boxWidth: 12, font: { size: 12, weight: "600" } } } } }
       });
 
-      // Top Cities
       const topCities = Object.entries(cityMap).sort((a, b) => b[1] - a[1]).slice(0, 6);
       const maxC = topCities.length ? topCities[0][1] : 1;
       document.getElementById("topCities").innerHTML = topCities.length
-        ? topCities.map(([c, v]) => `
-            <div class="city-row">
-              <strong>${c}</strong>
-              <div class="city-bar-wrap">
-                <div class="city-bar"><div class="city-bar-fill" style="width:${Math.round((v/maxC)*100)}%"></div></div>
-                <span style="font-size:12px;color:var(--muted);width:20px;text-align:right;">${v}</span>
-              </div>
-            </div>`).join("")
+        ? topCities.map(([c, v]) => `<div class="city-row"><strong>${c}</strong><div class="city-bar-wrap"><div class="city-bar"><div class="city-bar-fill" style="width:${Math.round((v/maxC)*100)}%"></div></div><span style="font-size:12px;color:var(--muted);width:20px;text-align:right;">${v}</span></div></div>`).join("")
         : `<div class="empty" style="padding:20px;">No city data yet.</div>`;
     }
 
@@ -839,7 +817,7 @@ admin.html
       });
       const tbody = document.getElementById("leadsBody");
       if (!filtered.length) {
-        tbody.innerHTML = `<tr><td colspan="9" class="empty">Is section mein abhi koi entry nahi hai.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="8" class="empty">Is section mein abhi koi entry nahi hai.</td></tr>`;
         return;
       }
       tbody.innerHTML = filtered.map(l => {
@@ -849,18 +827,54 @@ admin.html
         const opts = STATUS_OPTIONS.map(o => `<option value="${o}" ${(l.status || "New") === o ? "selected" : ""}>${o}</option>`).join("");
         return `
           <tr>
-            <td>${dt}</td>
+            <td class="nowrap">${dt}</td>
             <td><strong>${l.name || "-"}</strong></td>
-            <td>${l.phone || "-"}</td>
+            <td class="nowrap">${l.phone || "-"}</td>
             <td>${l.email || "-"}</td>
-            <td>${l.city || "-"}</td>
-            <td>${l.state || "-"}</td>
+            <td>${l.city || "-"}${l.state ? ", " + l.state : ""}</td>
             <td>${l.product || "-"}</td>
             <td><select class="status-select ${statusClass(l.status)}" onchange="changeStatus(${l.row}, this)">${opts}</select></td>
             <td>
-              <button class="act-btn act-edit" onclick='openEditModal(${JSON.stringify(l).replace(/'/g, "&#39;")})'>✏️ Edit</button>
-              <a class="act-btn act-wa" href="https://wa.me/${waPhone}?text=${encodeURIComponent('Hi ' + (l.name || '') + ', thanks for contacting PRINCEXTORE!')}" target="_blank">WA</a>
-              <a class="act-btn act-call" href="tel:${cleanPhone}">Call</a>
+              <div class="act-wrap">
+                <button class="act-btn act-edit" onclick='openEditModal(${JSON.stringify(l).replace(/'/g, "&#39;")})'>Edit</button>
+                <a class="act-btn act-wa" href="https://wa.me/${waPhone}?text=${encodeURIComponent('Hi ' + (l.name || '') + ', thanks for contacting PRINCEXTORE!')}" target="_blank">WA</a>
+                <a class="act-btn act-call" href="tel:${cleanPhone}">Call</a>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    function renderUsersData() {
+      const q = document.getElementById("userSearchBox").value.toLowerCase().trim();
+      const users = getUniqueUsers().filter(u => {
+        if (!q) return true;
+        return `${u.name} ${u.phone} ${u.email} ${u.city} ${u.state}`.toLowerCase().includes(q);
+      });
+      const tbody = document.getElementById("usersBody");
+      if (!users.length) {
+        tbody.innerHTML = `<tr><td colspan="7" class="empty">Koi user data nahi mila.</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = users.map(u => {
+        const dt = u.lastActive ? new Date(u.lastActive).toLocaleString("en-IN", { dateStyle: "short", timeStyle: "short" }) : "-";
+        const cleanPhone = String(u.phone || "").replace(/[^0-9]/g, "");
+        const waPhone = cleanPhone.length === 10 ? "91" + cleanPhone : cleanPhone;
+        return `
+          <tr>
+            <td><strong>${u.name || "-"}</strong></td>
+            <td class="nowrap">${u.phone || "-"}</td>
+            <td>${u.email || "-"}</td>
+            <td>${u.city || "-"}${u.state ? ", " + u.state : ""}</td>
+            <td><span class="count-pill">${u.count}</span></td>
+            <td class="nowrap">${dt}</td>
+            <td>
+              <div class="act-wrap">
+                <button class="act-btn act-edit" onclick='openEditModal(${JSON.stringify(u).replace(/'/g, "&#39;")})'>Edit</button>
+                <a class="act-btn act-wa" href="https://wa.me/${waPhone}?text=${encodeURIComponent('Hi ' + (u.name || '') + ', thanks for visiting PRINCEXTORE!')}" target="_blank">WA</a>
+                <a class="act-btn act-call" href="tel:${cleanPhone}">Call</a>
+              </div>
             </td>
           </tr>
         `;
@@ -932,10 +946,12 @@ admin.html
           <td>${p.plan}</td>
           <td>₹${p.price}</td>
           <td><span class="${p.stock === 'Out of Stock' ? 'badge-out' : 'badge-in'}">${p.stock}</span></td>
-          <td style="max-width:240px;white-space:normal;font-size:12px;color:var(--muted);">${p.description || '-'}</td>
+          <td>${p.description || '-'}</td>
           <td>
-            <button class="act-btn act-edit" onclick='editPlan(${JSON.stringify(p).replace(/'/g, "&#39;")})'>✏️ Edit</button>
-            <button class="act-btn btn-danger" onclick="deletePlan(${p.row})">🗑 Delete</button>
+            <div class="act-wrap">
+              <button class="act-btn act-edit" onclick='editPlan(${JSON.stringify(p).replace(/'/g, "&#39;")})'>Edit</button>
+              <button class="act-btn btn-danger" onclick="deletePlan(${p.row})">Delete</button>
+            </div>
           </td>
         </tr>
       `).join("");
@@ -998,4 +1014,3 @@ admin.html
   </script>
 </body>
 </html>
-Displaying admin.html.
