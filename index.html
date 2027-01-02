@@ -53,16 +53,9 @@
 
     .reseller-btn {
       background: linear-gradient(135deg, #1d63dc, #0f2547);
-      color: #ffffff;
-      border: none;
-      padding: 11px 18px;
-      border-radius: 50px;
-      font-size: 13.5px;
-      font-weight: 700;
-      cursor: pointer;
-      white-space: nowrap;
-      box-shadow: 0 4px 12px rgba(29, 99, 220, 0.22);
-      transition: transform 0.15s, box-shadow 0.15s;
+      color: #ffffff; border: none; padding: 11px 18px; border-radius: 50px;
+      font-size: 13.5px; font-weight: 700; cursor: pointer; white-space: nowrap;
+      box-shadow: 0 4px 12px rgba(29, 99, 220, 0.22); transition: transform 0.15s, box-shadow 0.15s;
     }
     .reseller-btn:hover { transform: translateY(-1px); box-shadow: 0 6px 16px rgba(29, 99, 220, 0.32); }
     .reseller-btn.verified { background: #16a34a; }
@@ -112,7 +105,6 @@
     .card h3 { font-family: 'Lobster Two', cursive; font-size: 22px; color: #2f3338; margin-bottom: 8px; }
     .card p { font-size: 13.5px; color: var(--text-muted); line-height: 1.45; }
 
-    /* ==================== FEATURES SECTION ==================== */
     .features-wrap {
       max-width: 1280px; margin: 20px auto 60px; padding: 0 24px; text-align: center;
     }
@@ -134,7 +126,6 @@
       border-radius: 8px; text-decoration: none; font-weight: 700; font-size: 14px;
     }
 
-    /* ==================== PRODUCT DETAIL PAGE ==================== */
     #productDetailView { display: none; max-width: 1180px; margin: 28px auto 60px; padding: 0 24px; }
     .back-btn {
       display: inline-flex; align-items: center; gap: 6px; padding: 9px 16px;
@@ -213,7 +204,6 @@
       border-radius: 10px; font-size: 15.5px; font-weight: 700; cursor: pointer;
     }
 
-    /* ==================== RESELLER MODAL ==================== */
     #resellerOverlay {
       position: fixed; inset: 0; background: rgba(15, 37, 71, 0.72);
       display: none; align-items: center; justify-content: center;
@@ -330,7 +320,7 @@
             </div>
           </div>
           <div class="feature-center">
-            <h3>54+ Digital Deals Ready</h3>
+            <h3>56+ Digital Deals Ready</h3>
             <p>OTT subscriptions, AI tools, USA deals &amp; gift cards — genuine vouchers at discounted prices.</p>
             <a class="wa-btn" href="https://wa.me/918950137274?text=Hi%20Prince,%20I%20want%20to%20order%20now" target="_blank">Chat on WhatsApp</a>
           </div>
@@ -369,6 +359,21 @@
             <span class="stock-tag stock-in" id="pdStock">In Stock</span>
           </div>
 
+          <div id="pdResellerBox" style="display:none; background:#ecfdf5; border:1.5px solid #16a34a; border-radius:12px; padding:14px 16px; margin-bottom:20px;">
+            <div style="font-size:12px; font-weight:800; color:#15803d; text-transform:uppercase; margin-bottom:8px;">
+              ✓ Verified Reseller Bulk Rates
+            </div>
+            <table style="width:100%; border-collapse:collapse; font-size:13.5px;">
+              <thead>
+                <tr style="border-bottom:1px solid #bbf7d0; text-align:left; color:#166534;">
+                  <th style="padding:5px 0;">Min Quantity</th>
+                  <th style="padding:5px 0;">Reseller Rate</th>
+                </tr>
+              </thead>
+              <tbody id="pdResellerRows"></tbody>
+            </table>
+          </div>
+
           <div class="cta-row">
             <a class="cta-wa" id="pdWaBtn" href="#" target="_blank">Order on WhatsApp</a>
             <a class="cta-tg" id="pdTgBtn" href="https://t.me/growingkid" target="_blank">Order on Telegram</a>
@@ -385,7 +390,6 @@
 
   <footer>© 2026 PRINCEXTORE. All rights reserved. • <a href="https://t.me/growingkid" target="_blank">Telegram: @growingkid</a></footer>
 
-  <!-- ==================== RESELLER SIGNUP & EMAIL OTP MODAL ==================== -->
   <div id="resellerOverlay">
     <div id="resellerModal">
       <button class="rs-close" onclick="closeResellerModal()">×</button>
@@ -424,7 +428,7 @@
         method: "POST", mode: "no-cors", keepalive: true,
         headers: { "Content-Type": "text/plain;charset=utf-8" },
         body: JSON.stringify(payload)
-      }).catch(err => console.error(err));
+      }).catch(err => {});
     }
 
     const pageHeaders = {
@@ -459,7 +463,9 @@
         { name: "Railway Lounge", desc: "Railway executive lounge access available now in good discount.", color: "peach", bg: "#fff", svg: `<rect x="26" y="24" width="48" height="44" rx="8" fill="#1e3a8a"/><rect x="34" y="34" width="32" height="16" rx="3" fill="#fff"/><circle cx="38" cy="60" r="4" fill="#fbbf24"/><circle cx="62" cy="60" r="4" fill="#fbbf24"/>` },
         { name: "Cult.fit Elite", desc: "Cult.fit Elite gym & workout classes available in good discount.", color: "mint", bg: "#111827", svg: `<text x="50" y="56" text-anchor="middle" fill="#fff" font-weight="800" font-size="20">cult.fit</text>` },
         { name: "Movie Ticket", desc: "Movie tickets available now in good discount.", color: "pink", bg: "#fff", svg: `<rect x="16" y="30" width="68" height="40" rx="6" fill="#e11d48"/><text x="50" y="56" text-anchor="middle" fill="#fff" font-weight="900" font-size="16">TICKET</text>` },
-        { name: "Uber Rides", desc: "Daily cab rides & airport transfers available in good discount.", color: "yellow", bg: "#fff", svg: `<text x="50" y="58" text-anchor="middle" fill="#000" font-weight="800" font-size="28">Uber</text>` }
+        { name: "Uber Rides", desc: "Daily cab rides & airport transfers available in good discount.", color: "yellow", bg: "#fff", svg: `<text x="50" y="58" text-anchor="middle" fill="#000" font-weight="800" font-size="28">Uber</text>` },
+        { name: "Flipkart Flight Code", desc: "Flipkart flight booking discount codes available in bulk & single.", color: "yellow", bg: "#2874f0", svg: `<text x="50" y="45" text-anchor="middle" fill="#ffe500" font-weight="900" font-size="18">Flipkart</text><text x="50" y="68" text-anchor="middle" fill="#fff" font-weight="800" font-size="13">FLIGHTS</text>` },
+        { name: "Paytm Flight Code", desc: "Paytm flight promo codes available for instant booking discount.", color: "mint", bg: "#00baf2", svg: `<text x="50" y="45" text-anchor="middle" fill="#002970" font-weight="900" font-size="20">Paytm</text><text x="50" y="68" text-anchor="middle" fill="#fff" font-weight="800" font-size="13">FLIGHTS</text>` }
       ],
       usa: [
         { name: "DoorDash", desc: "Food delivery orders available now in good discount.", color: "mint", bg: "#fff", svg: `<text x="50" y="56" text-anchor="middle" fill="#ff3008" font-weight="900" font-size="14">DOORDASH</text>` },
@@ -574,7 +580,7 @@
           const res = await fetch(CRM_SCRIPT_URL + "?type=products");
           const data = await res.json();
           if (Array.isArray(data)) crmPlans = data;
-        } catch (e) { console.error(e); }
+        } catch (e) {}
       }
 
       const targetName = p.name.trim().toLowerCase();
@@ -594,6 +600,24 @@
         planWrap.innerHTML = `<span style="color:#64748b;font-size:13.5px;">Standard Plan — Price on WhatsApp / Telegram</span>`;
         document.getElementById("pdPrice").textContent = "Ask for Best Price";
         setStockAndCTAs(p, "Standard Plan", "Ask Price", "In Stock");
+      }
+
+      // Show Reseller Bulk Rates ONLY to Verified Resellers
+      const rsBox = document.getElementById("pdResellerBox");
+      const rsRows = document.getElementById("pdResellerRows");
+      const isVerifiedReseller = localStorage.getItem("px_reseller_verified") === "1";
+      const resellerPlans = plans.filter(pl => pl.resellerRate && pl.minQty);
+
+      if (isVerifiedReseller && resellerPlans.length) {
+        rsRows.innerHTML = resellerPlans.map(pl => `
+          <tr style="border-bottom:1px dashed #bbf7d0;">
+            <td style="padding:6px 0; font-weight:700; color:#0f2547;">${pl.minQty} Qty</td>
+            <td style="padding:6px 0; font-weight:800; color:#15803d;">₹${pl.resellerRate} / code</td>
+          </tr>
+        `).join("");
+        rsBox.style.display = "block";
+      } else {
+        rsBox.style.display = "none";
       }
 
       const others = allProductsList().filter(x => x.name !== p.name).sort(() => 0.5 - Math.random()).slice(0, 5);
@@ -703,7 +727,6 @@
       };
     })();
 
-    // ==================== RESELLER SIGNUP & EMAIL OTP LOGIC ====================
     function openResellerModal() {
       if (localStorage.getItem("px_reseller_verified") === "1") {
         alert("Aapka Reseller account already verified hai!");
@@ -729,7 +752,6 @@
       const name = document.getElementById("rsName").value.trim();
       const phone = document.getElementById("rsPhone").value.trim();
       const email = document.getElementById("rsEmail").value.trim();
-      const city = document.getElementById("rsCity").value.trim();
       const msgEl = document.getElementById("rsMsg");
       const btn = document.getElementById("rsSendBtn");
 
